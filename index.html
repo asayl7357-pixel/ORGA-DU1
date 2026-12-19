@@ -50,8 +50,22 @@ body {
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(5, 20, 45, 0.25),
-    rgba(5, 20, 45, 0.86)
+    rgba(5, 20, 45, 0.14),
+    rgba(5, 20, 45, 0.72)
+  );
+}
+
+/* شريحة المستشفيات: إبقاء الصورة واضحة مع قراءة مريحة للنص */
+.slide.slide-medical {
+  background-position: center center;
+}
+
+.slide.slide-medical::before {
+  background: linear-gradient(
+    90deg,
+    rgba(5, 20, 45, 0.08) 0%,
+    rgba(5, 20, 45, 0.42) 46%,
+    rgba(5, 20, 45, 0.78) 100%
   );
 }
 
@@ -104,10 +118,15 @@ body {
   padding: 60px 80px;
 }
 
+.slide-medical .content {
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+
 .slide-business .content {
   color: #102b59;
   width: 100%;
   padding: 10px 0;
+  text-shadow: none;
 }
 
 .content .badge {
@@ -425,7 +444,7 @@ body {
       </div>
 
       <div class="business-visual">
-        <img src="dashboard-orga.png" alt="لوحة حلول الأعمال ORGA" loading="eager" decoding="async">
+        <img src="digital-solutions.png" alt="لوحة حلول الأعمال ORGA" loading="eager" decoding="async">
       </div>
     </div>
 
@@ -471,7 +490,7 @@ body {
   </div>
 
   <!-- 2. نظام ORGA للعيادات والمستشفيات -->
-  <div class="slide" style="background-image:url('hospital-organ.png.jpeg')">
+  <div class="slide slide-medical" style="background-image:url('hospital-organ.png.jpeg')">
     <div class="content">
       <span class="badge">نظام ORGA للعيادات</span>
       <h1>نظام orga للعيادات والمستشفيات والمراكز الطبية</h1>
