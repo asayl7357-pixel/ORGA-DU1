@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>عن ORGA | ORGA DU</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 
 <style>
 * {
@@ -13,102 +13,69 @@
   box-sizing: border-box;
 }
 
-html, body {
-  width: 100%;
-  min-height: 100%;
+body {
   font-family: 'Cairo', Arial, sans-serif;
   background: #f6f8fc;
   color: #0d2347;
-  line-height: 1.6;
 }
 
-.container,
 .about-container {
   max-width: 1240px;
   margin: 0 auto;
   padding: 0 24px;
 }
 
-/* الهيدر */
-header {
-  background: #ffffff;
-  border-bottom: 1px solid rgba(13, 35, 71, 0.1);
-}
-
-.head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  min-height: 74px;
-}
-
-.brand {
-  text-decoration: none;
-  color: #0d2347;
-  font-size: 22px;
-  font-weight: 800;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.brand b {
-  color: #0284c7;
-}
-
-.nav {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  flex-wrap: wrap;
-}
-
-.nav a {
-  text-decoration: none;
-  color: #334155;
-  font-weight: 700;
-  font-size: 15px;
-}
-
-.nav a.active,
-.nav a:hover {
-  color: #0284c7;
-}
-
-.login {
-  background: #0d2347;
-  color: #ffffff;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 10px;
-  font-family: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.menu {
-  display: none;
-  background: transparent;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  padding: 6px 12px;
-  font-size: 18px;
-  color: #0d2347;
-  cursor: pointer;
-}
-
 /* الهيرو بعرض كامل */
 .about-hero {
-  width: 100%;
-  background: linear-gradient(135deg, #f3f7fd 0%, #e4eefb 100%);
+  position: relative;
+  min-height: 440px;
+  display: flex;
+  align-items: center;
   overflow: hidden;
+  background: linear-gradient(135deg, #f3f7fd 0%, #e4eefb 100%);
 }
 
 .hero-bg {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
-  display: block;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+
+.about-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(243, 247, 253, 0.25) 0%, rgba(243, 247, 253, 0.88) 55%, rgba(243, 247, 253, 0.96) 100%);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 64px 0;
+}
+
+.hero-text {
+  max-width: 600px;
+}
+
+.hero-text h1 {
+  font-size: 46px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: #0d2347;
+  margin-bottom: 18px;
+}
+
+.hero-text p {
+  font-size: 18px;
+  line-height: 1.85;
+  color: #334155;
 }
 
 /* من نحن */
@@ -332,5 +299,265 @@ header {
 .split-content {
   display: flex;
   align-items: center;
-  justify-content
-  
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.split-content p {
+  font-size: 16px;
+  line-height: 1.85;
+  color: #1e293b;
+}
+
+.split-icon {
+  width: 92px;
+  height: 92px;
+  min-width: 92px;
+  border-radius: 50%;
+  background: #e6eefc;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.split-icon svg {
+  width: 44px;
+  height: 44px;
+  fill: #0d2347;
+}
+
+.split-action {
+  text-align: left;
+}
+
+@media (max-width: 960px) {
+  .about-hero {
+    min-height: 360px;
+  }
+
+  .about-hero::after {
+    background: rgba(243, 247, 253, 0.86);
+  }
+
+  .vision-grid,
+  .journey-grid,
+  .split-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-text h1 {
+    font-size: 34px;
+  }
+
+  .values-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .split-box {
+    padding: 24px 8px;
+  }
+
+  .split-box:first-child {
+    border-left: none;
+    border-bottom: 1px solid #cbd5e1;
+  }
+
+  .split-content {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+
+  .split-action {
+    text-align: center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container head">
+    <a class="brand" href="index.html">
+      <span class="gear">⚙</span> ORGA<b>DU</b>
+    </a>
+    <button class="menu" aria-label="فتح القائمة">☰</button>
+    <nav class="nav">
+      <a href="index.html">الرئيسية</a>
+      <a class="active" href="about.html">عن ORGA</a>
+      <a href="services.html">خدماتنا</a>
+      <a href="index.html#pricing">الأسعار</a>
+      <a href="index.html#blog">المدونة</a>
+      <a href="contact.html">تواصل معنا</a>
+    </nav>
+    <button class="login" data-login>تسجيل الدخول</button>
+  </div>
+</header>
+
+<!-- الهيرو -->
+<section class="about-hero">
+  <img class="hero-bg" src="watermarked_img_14506453465100964534.jpg" alt="تصميم الهيرو لصفحة عن ORGA">
+  <div class="about-container hero-content">
+    <div class="hero-text">
+      <h1>شريكك المثالي<br>في رحلة النجاح الرقمي</h1>
+      <p>نقدم حلولاً برمجية وتقنية متكاملة تساعد الشركات والمؤسسات على تطوير أعمالها وتحقيق أهدافها.</p>
+    </div>
+  </div>
+</section>
+
+<!-- من نحن + رؤيتنا ورسالتنا -->
+<section class="who-section">
+  <div class="about-container">
+    <h2>من نحن</h2>
+    <p>شركة ORGA شركة متخصصة في مجال تكنولوجيا المعلومات وتطوير الحلول البرمجية. نسعى إلى تقديم خدمات تقنية مبتكرة تساعد الشركات والمؤسسات على تحسين أدائها وتسهيل عملياتها.</p>
+
+    <div class="vision-grid">
+      <div class="vision-card">
+        <div>
+          <h3>رؤيتنا</h3>
+          <p>أن نكون من الشركات الرائدة في تقديم الحلول التقنية والبرمجية المبتكرة.</p>
+        </div>
+        <div class="circle-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 5C6.5 5 2 9.5 1 12c1 2.5 5.5 7 11 7s10-4.5 11-7c-1-2.5-5.5-7-11-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="vision-card">
+        <div>
+          <h3>رسالتنا</h3>
+          <p>تمكين الشركات والمؤسسات من تحقيق أهدافها من خلال حلول تقنية متكاملة وفعالة.</p>
+        </div>
+        <div class="circle-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2c3.5 2 6 6.2 6 10.5L15 15l-1 4-2-2-2 2-1-4-3-2.5C6 8.2 8.5 4 12 2zm0 6.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- قيمنا ومبادئنا -->
+<section class="values-section">
+  <div class="about-container">
+    <h2 class="section-heading">
+      <span class="line"></span>
+      قيمنا ومبادئنا
+      <span class="line right"></span>
+    </h2>
+
+    <div class="values-grid">
+      <div class="value-card">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2l8 3.5v6c0 5-3.4 9-8 10.5-4.6-1.5-8-5.5-8-10.5v-6L12 2zm-1.2 13.2l5-5-1.4-1.4-3.6 3.6-1.6-1.6-1.4 1.4 3 3z"/>
+        </svg>
+        <span>الأمان</span>
+      </div>
+
+      <div class="value-card">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2zm-2 18a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-1h-4v1z"/>
+        </svg>
+        <span>الابتكار</span>
+      </div>
+
+      <div class="value-card">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 18h3v-5H4v5zm5 0h3V9H9v9zm5 0h3v-7h-3v7zm5 0h2V5h-2v13zM3 19h18v2H3v-2z"/>
+        </svg>
+        <span>النمو</span>
+      </div>
+
+      <div class="value-card">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M16.5 6.5l-4.5 4.5-2.5-2.5L4 14l1.5 1.5L9.5 11.5l2.5 2.5 6-6L16.5 6.5zM2 17h20v2H2v-2z"/>
+        </svg>
+        <span>الشراكة</span>
+      </div>
+
+      <div class="value-card">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.2 21 12 17.77 5.8 21 7 14.14l-5-4.87 7.1-1.01L12 2z"/>
+        </svg>
+        <span>التميز</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- رحلتنا -->
+<section class="journey-section">
+  <div class="about-container journey-grid">
+    <div class="journey-text">
+      <h2 class="side-title">رحلتنا <span class="dash"></span></h2>
+      <p>نسعى باستمرار إلى تطوير خدماتنا وتوسيع خبراتنا ومواكبة أحدث التقنيات لتحقيق تطلعات عملائنا.</p>
+      <a class="navy-btn" href="services.html">اكتشف المزيد ←</a>
+    </div>
+    <div class="journey-visual">
+      <img src="growth-roadmap.png" alt="رحلتنا ومسار النمو">
+    </div>
+  </div>
+</section>
+
+<!-- إنجازاتنا وفريقنا -->
+<section class="bottom-split">
+  <div class="about-container split-grid">
+    <div class="split-box">
+      <div>
+        <h2 class="side-title">إنجازاتنا <span class="dash"></span></h2>
+        <div class="split-content">
+          <p>نفخر بما نقدمه من حلول تقنية تساهم في نجاح عملائنا وتعزز من مكانتنا في عالم التقنية.</p>
+          <div class="split-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M19 4h-2V3H7v1H5a1 1 0 0 0-1 1v2a4 4 0 0 0 3.2 3.9A5 5 0 0 0 11 14.9V18H8v2h8v-2h-3v-3.1a5 5 0 0 0 3.8-4A4 4 0 0 0 20 7V5a1 1 0 0 0-1-1zM6 7V6h1v3.8A2 2 0 0 1 6 7zm12 0a2 2 0 0 1-1 2.8V6h1v1z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="split-action">
+        <a class="navy-btn" href="services.html">شاهد إنجازاتنا ←</a>
+      </div>
+    </div>
+
+    <div class="split-box">
+      <div>
+        <h2 class="side-title">فريقنا <span class="dash"></span></h2>
+        <div class="split-content">
+          <p>يضم فريق ORGA مجموعة من الكفاءات والخبرات المتخصصة في مجال التقنية والبرمجيات. يعملون بروح الفريق لتقديم أفضل الحلول والخدمات.</p>
+          <div class="split-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="split-action">
+        <a class="navy-btn" href="contact.html">تعرف على فريقنا ←</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="loginModal">
+  <div class="modal-box">
+    <button class="close" data-close>×</button>
+    <h2>تسجيل الدخول</h2>
+    <p>واجهة الدخول جاهزة للربط بنظام حسابات الموقع.</p>
+    <div class="field">
+      <label>البريد الإلكتروني</label>
+      <input type="email" placeholder="name@example.com">
+    </div>
+    <div class="field">
+      <label>كلمة المرور</label>
+      <input type="password" placeholder="••••••••">
+    </div>
+    <button class="primary" onclick="alert('يلزم ربط الموقع بخدمة حسابات لتفعيل تسجيل الدخول.')">دخول</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
