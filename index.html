@@ -1,433 +1,201 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ORGA DU</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORGA DU</title>
+  <style>
+    :root {
+      --bg-hero: #2d4356;
+      --text-main: #ffffff;
+      --text-muted: rgba(255, 255, 255, 0.85);
+      --accent: #38bdf8;
+    }
 
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+    * {
+      box-sizing: border-box;
+    }
 
-body {
-  font-family: 'Cairo', Arial, sans-serif;
-  background: #f8fafc;
-}
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: #f8fafc;
+    }
 
-/* السلايدر كامل الشاشة */
-.slider {
-  width: 100%;
-  height: calc(100vh - 85px);
-  min-height: 550px;
-  position: relative;
-  overflow: hidden;
-}
+    .hero {
+      background: linear-gradient(120deg, #1e2d3d 0%, var(--bg-hero) 65%, #3b5870 100%);
+      color: var(--text-main);
+      padding: 56px 24px;
+    }
 
-.slide {
-  position: absolute;
-  inset: 0;
-  display: none;
-  align-items: center;
-  background-size: cover;
-  background-position: center;
-  animation: fade 0.8s ease-in-out;
-}
+    .hero-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(280px, 420px) minmax(0, 1fr);
+      align-items: center;
+      gap: 36px;
+    }
 
-.slide.active {
-  display: flex;
-}
+    /* الصورة الصغيرة على اليسار في RTL */
+    .hero-media {
+      grid-column: 1;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
 
-/* طبقة توضيح النص المتناسقة مع الصور */
-.slide::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(5, 20, 45, 0.2),
-    rgba(5, 20, 45, 0.85)
-  );
-}
+    .hero-media img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
 
-/* الشريحة الأولى (حلول الأعمال): خلفية أفتح متناسقة */
-.slide.slide-light::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(240, 245, 252, 0.4),
-    rgba(240, 245, 252, 0.92)
-  );
-}
+    /* النصوص على اليمين في RTL */
+    .hero-content {
+      grid-column: 2;
+      text-align: right;
+    }
 
-.content {
-  position: relative;
-  z-index: 2;
-  color: white;
-  width: 55%;
-  padding: 60px 80px;
-}
+    .hero-badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.22);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
 
-.slide-light .content {
-  color: #102b59;
-}
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.2;
+    }
 
-.content .badge {
-  background: #1686c5;
-  color: white;
-  padding: 8px 16px;
-  border-radius: 30px;
-  font-size: 14px;
-  font-weight: bold;
-  display: inline-block;
-}
+    .hero p {
+      margin: 0 0 20px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: 56ch;
+    }
 
-.content h1 {
-  font-size: 44px;
-  line-height: 1.4;
-  margin: 25px 0 15px;
-  font-weight: 800;
-}
+    .hero-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
 
-.content p {
-  font-size: 18px;
-  line-height: 1.8;
-  color: #edf3fa;
-  margin-bottom: 25px;
-}
+    .feature-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: #ffffff;
+    }
 
-.slide-light .content p {
-  color: #4a5568;
-}
+    /* أيقونات بيضاء صريحة */
+    .feature-icon {
+      width: 17px;
+      height: 17px;
+      fill: #ffffff;
+      flex-shrink: 0;
+    }
 
-/* المزايا الفرعية في الشريحة */
-.features-mini {
-  display: flex;
-  gap: 20px;
-  margin: 20px 0 30px;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
-  padding-top: 20px;
-}
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
 
-.slide-light .features-mini {
-  border-top: 1px solid rgba(16, 43, 89, 0.15);
-}
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+    }
 
-.feat-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
-  color: #e2e8f0;
-}
+    .btn-primary {
+      background: #ffffff;
+      color: #1e2d3d;
+    }
 
-.slide-light .feat-item {
-  color: #2d3748;
-}
+    .btn-outline {
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      color: #ffffff;
+    }
 
-.feat-item span {
-  font-size: 18px;
-  color: #1686c5;
-}
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
 
-.buttons {
-  display: flex;
-  gap: 15px;
-}
+      .hero-media,
+      .hero-content {
+        grid-column: auto;
+        max-width: 100%;
+      }
 
-.buttons a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 14px 28px;
-  border-radius: 30px;
-  text-decoration: none;
-  font-weight: bold;
-  font-size: 16px;
-  transition: all 0.3s;
-}
-
-.main-btn {
-  background: #102b59;
-  color: white;
-}
-
-.main-btn:hover {
-  background: #1686c5;
-}
-
-.second-btn {
-  border: 1px solid white;
-  color: white;
-}
-
-.slide-light .second-btn {
-  border: 1px solid #102b59;
-  color: #102b59;
-}
-
-.second-btn:hover {
-  background: rgba(255, 255, 255, 0.15);
-}
-
-/* إحصائيات الشريحة الأولى */
-.stats-bar {
-  display: flex;
-  gap: 25px;
-  margin-top: 30px;
-  border-top: 1px solid rgba(16, 43, 89, 0.1);
-  padding-top: 20px;
-}
-
-.stat-box {
-  text-align: center;
-}
-
-.stat-num {
-  font-size: 22px;
-  font-weight: 800;
-  color: #102b59;
-}
-
-.stat-label {
-  font-size: 12px;
-  color: #718096;
-}
-
-/* نقاط التنقل */
-.dots {
-  position: absolute;
-  bottom: 35px;
-  right: 50%;
-  transform: translateX(50%);
-  z-index: 5;
-  display: flex;
-  gap: 8px;
-  background: rgba(0, 0, 0, 0.25);
-  padding: 8px 16px;
-  border-radius: 30px;
-  backdrop-filter: blur(5px);
-}
-
-.dots button {
-  width: 10px;
-  height: 10px;
-  border: none;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.5);
-  cursor: pointer;
-  transition: all 0.3s;
-}
-
-.dots button.active {
-  width: 28px;
-  border-radius: 10px;
-  background: #1686c5;
-}
-
-@keyframes fade {
-  from { opacity: 0.4; }
-  to { opacity: 1; }
-}
-
-@media(max-width:900px) {
-  .slider {
-    height: calc(100vh - 70px);
-  }
-
-  .content {
-    width: 100%;
-    padding: 30px 20px;
-  }
-
-  .content h1 {
-    font-size: 32px;
-  }
-
-  .content p {
-    font-size: 15px;
-  }
-
-  .features-mini, .stats-bar {
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-}
-</style>
+      .hero-media {
+        order: 2;
+      }
+    }
+  </style>
 </head>
-
 <body>
-
-<header>
-  <div class="container head">
-    <a class="brand" href="index.html">
-      <span class="gear">⚙</span> ORGA<b>DU</b>
-    </a>
-    <button class="menu" aria-label="فتح القائمة">☰</button>
-    <nav class="nav">
-      <a class="active" href="index.html">الرئيسية</a>
-      <a href="about.html">عن ORGA</a>
-      <a href="services.html">خدماتنا</a>
-      <a href="#pricing">الأسعار</a>
-      <a href="#blog">المدونة</a>
-      <a href="contact.html">تواصل معنا</a>
-    </nav>
-    <button class="login" data-login>تسجيل الدخول</button>
-  </div>
-</header>
-
-<section class="slider" id="mainSlider">
-
-  <!-- 1. حلول الأعمال ORGA -->
-  <div class="slide slide-light active" style="background-image:url('dashboard-orga.png')">
-    <div class="content">
-      <span class="badge">مرحباً بكم في عالم الأعمال الذكية</span>
-      <h1 style="color: #102b59;">لحلول الأعمال ORGA</h1>
-      <p>نطلق لنظام المحاسبة والمستودعات أون لاين رسمياً في 2026. نركز على ابتكار برامج مميزة ومتكاملة تناسب أنشطتكم التجارية الفريدة.</p>
-
-      <div class="buttons">
-        <a href="services.html" class="main-btn">ابدأ تجربتك المجانية ←</a>
-        <a href="about.html" class="second-btn">شاهد العرض التوضيحي ◀</a>
+  <section class="hero">
+    <div class="hero-grid">
+      <!-- يسار: صورة الداشبورد الصغيرة -->
+      <div class="hero-media">
+        <img src="dashboard.png" alt="لوحة تحكم ORGA DU" />
       </div>
 
-      <div class="stats-bar">
-        <div class="stat-box"><div class="stat-num">18.0+</div><div class="stat-label">عميل سعيد</div></div>
-        <div class="stat-box"><div class="stat-num">99.9%</div><div class="stat-label">معدل التشغيل</div></div>
-        <div class="stat-box"><div class="stat-num">24/7</div><div class="stat-label">دعم فني</div></div>
-      </div>
-    </div>
-  </div>
+      <!-- يمين: العنوان والمزايا والأزرار -->
+      <div class="hero-content">
+        <span class="hero-badge">منصة متكاملة للحجوزات والاشتراكات - يستخدمها +5,000 منشأة</span>
+        <h1>نظام لإدارة الحجوزات والاشتراكات</h1>
+        <p>
+          صفحة حجز خاصة بنشاطك، مدفوعات أونلاين، تذكيرات واتساب تلقائية، اشتراكات متجددة،
+          تقارير لحظية من لوحة واحدة.
+        </p>
 
-  <!-- 2. نظام ORGA للعيادات والمستشفيات -->
-  <div class="slide" style="background-image:url('medical.jpg')">
-    <div class="content">
-      <span class="badge">نظام ORGA للعيادات</span>
-      <h1>نظام orga للعيادات والمستشفيات والمراكز الطبية</h1>
-      <p>من العيادة التخصصية إلى المستشفى الكامل: المرضى والمواعيد والملف، المختبر والصيدلية، التنويم والطوارئ والعمليات - في منظومة واحدة.</p>
+        <div class="hero-features">
+          <div class="feature-item">
+            <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11 2a10 10 0 1 0 11 11H11V2zm2 0v9h9A10 10 0 0 0 13 2z" />
+            </svg>
+            <span>تقارير دقيقة</span>
+          </div>
 
-      <div class="features-mini">
-        <div class="feat-item">🗓️ <span>إدارة المواعيد</span></div>
-        <div class="feat-item">🛡️ <span>دعم التأمين الطبي</span></div>
-        <div class="feat-item">📊 <span>تقارير تفصيلية</span></div>
-      </div>
+          <div class="feature-item">
+            <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 6h18v12H3V6zm2 2v8h14V8H5zm11 3h2v2h-2v-2z" />
+            </svg>
+            <span>إدارة مالية ذكية</span>
+          </div>
 
-      <div class="buttons">
-        <a href="services.html" class="main-btn">ابدأ الآن ←</a>
-        <a href="about.html" class="second-btn">معرفة المزيد ◀</a>
+          <div class="feature-item">
+            <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2l8 4v6c0 5.25-3.4 9.74-8 11-4.6-1.26-8-5.75-8-11V6l8-4z" />
+            </svg>
+            <span>أمان عالي</span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#" class="btn btn-primary">ابدأ الآن</a>
+          <a href="#" class="btn btn-outline">معرفة المزيد</a>
+        </div>
       </div>
     </div>
-  </div>
-
-  <!-- 3. نظام متكامل لشركات المقاولات -->
-  <div class="slide" style="background-image:url('construction.jpg')">
-    <div class="content">
-      <span class="badge">منصة متخصصة لإدارة المشاريع والمقاولات</span>
-      <h1>نظام متكامل لشركات المقاولات</h1>
-      <p>من العقد إلى التسليم: مشاريع، عقود، مناقصات، مستخلصات، تكاليف، جودة، سلامة، ومشتريات - مع لوحة تنفيذية، تقارير PDF، وصلاحيات متدرجة.</p>
-
-      <div class="features-mini">
-        <div class="feat-item">🏗️ <span>خبرة هندسية متقدمة</span></div>
-        <div class="feat-item">⚙️ <span>جودة في التنفيذ</span></div>
-        <div class="feat-item">🤝 <span>شراكة طويلة الأمد</span></div>
-      </div>
-
-      <div class="buttons">
-        <a href="services.html" class="main-btn">ابدأ الآن ←</a>
-        <a href="about.html" class="second-btn">معرفة المزيد ◀</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- 4. نظام إدارة الحجوزات والاشتراكات -->
-  <div class="slide" style="background-image:url('accounting-team.png')">
-    <div class="content">
-      <span class="badge">منصة متكاملة للحجوزات والاشتراكات - يستخدمها +5,000 نشاط</span>
-      <h1>نظام لإدارة الحجوزات والاشتراكات</h1>
-      <p>صفحة حجز خاصة بنشاطك، مدفوعات أونلاين، تذكيرات واتساب تلقائية، اشتراكات متجددة، تقارير لحظية، من لوحة واحدة.</p>
-
-      <div class="features-mini">
-        <div class="feat-item">📈 <span>تقارير دقيقة</span></div>
-        <div class="feat-item">💼 <span>إدارة مالية ذكية</span></div>
-        <div class="feat-item">🔒 <span>أمان عالي</span></div>
-      </div>
-
-      <div class="buttons">
-        <a href="services.html" class="main-btn">ابدأ الآن ←</a>
-        <a href="about.html" class="second-btn">معرفة المزيد ◀</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- نقاط التنقل -->
-  <div class="dots">
-    <button class="active" onclick="show(0)"></button>
-    <button onclick="show(1)"></button>
-    <button onclick="show(2)"></button>
-    <button onclick="show(3)"></button>
-  </div>
-
-</section>
-
-<div class="modal" id="loginModal">
-  <div class="modal-box">
-    <button class="close" data-close>×</button>
-    <h2>تسجيل الدخول</h2>
-    <p>واجهة الدخول جاهزة للربط بنظام حسابات الموقع.</p>
-    <div class="field">
-      <label>البريد الإلكتروني</label>
-      <input type="email" placeholder="name@example.com">
-    </div>
-    <div class="field">
-      <label>كلمة المرور</label>
-      <input type="password" placeholder="••••••••">
-    </div>
-    <button class="primary" onclick="alert('يلزم ربط الموقع بخدمة حسابات لتفعيل تسجيل الدخول.')">دخول</button>
-  </div>
-</div>
-
-<script src="script.js"></script>
-<script>
-let current = 0;
-let slideInterval;
-
-function show(n) {
-  let slides = document.querySelectorAll(".slide");
-  let dots = document.querySelectorAll(".dots button");
-
-  current = n;
-
-  slides.forEach(s => s.classList.remove("active"));
-  dots.forEach(d => d.classList.remove("active"));
-
-  slides[current].classList.add("active");
-  dots[current].classList.add("active");
-}
-
-function startAutoSlide() {
-  slideInterval = setInterval(() => {
-    show((current + 1) % 4);
-  }, 3000); // الانتقال التلقائي كل 3 ثوانٍ
-}
-
-function resetInterval() {
-  clearInterval(slideInterval);
-  startAutoSlide();
-}
-
-document.querySelectorAll(".dots button").forEach((btn, index) => {
-  btn.addEventListener("click", () => {
-    show(index);
-    resetInterval();
-  });
-});
-
-startAutoSlide();
-</script>
-
+  </section>
 </body>
 </html>
