@@ -36,12 +36,12 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #0d2b57;
+  background-color: #dcebfa;
   background-image:
     linear-gradient(
       180deg,
-      rgba(13, 43, 87, 0.34) 0%,
-      rgba(9, 29, 58, 0.56) 100%
+      rgba(9, 29, 58, 0.14) 0%,
+      rgba(9, 29, 58, 0.34) 100%
     ),
     url('riyadh-growth.jpg');
   background-size: cover;
@@ -66,16 +66,17 @@ body {
   align-items: center;
   justify-content: center;
   gap: 12px;
-  color: #e0f2fe;
+  color: #ffffff;
   font-size: 16px;
   font-weight: 700;
   margin-bottom: 12px;
+  text-shadow: 0 2px 10px rgba(9, 29, 58, 0.55);
 }
 
 .hero-eyebrow span.line {
   width: 48px;
   height: 2px;
-  background: #bae6fd;
+  background: #e0f2fe;
 }
 
 .contact-hero h1 {
@@ -85,6 +86,7 @@ body {
   margin-bottom: 14px;
   line-height: 1.3;
   text-align: center;
+  text-shadow: 0 2px 14px rgba(9, 29, 58, 0.55);
 }
 
 .contact-hero p {
@@ -93,6 +95,7 @@ body {
   max-width: 640px;
   line-height: 1.85;
   text-align: center;
+  text-shadow: 0 2px 12px rgba(9, 29, 58, 0.55);
 }
 
 /* بطاقات التواصل الثلاث (البريد ثم الرقم ثم الموقع) */
@@ -339,7 +342,9 @@ body {
 .org-footer {
   position: relative;
   background-color: #f8fafc;
-  background-image: url('blue-wave.png');
+  background-image:
+    linear-gradient(180deg, rgba(248, 250, 252, 0.55) 0%, rgba(248, 250, 252, 0.78) 100%),
+    url('blue-wave.png');
   background-size: 100% 100%;
   background-position: center;
   background-repeat: no-repeat;
@@ -355,7 +360,7 @@ body {
 
 .footer-row {
   display: flex;
-  flex-direction: row-reverse;
+  flex-direction: row;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
@@ -364,7 +369,7 @@ body {
 
 .compliance-badges {
   display: flex;
-  flex-direction: row-reverse;
+  flex-direction: row;
   align-items: center;
   flex-wrap: wrap;
   gap: 34px;
@@ -770,6 +775,3 @@ document.getElementById('contactForm').addEventListener('submit', function (e) {
 </script>
 </body>
 </html>
-```[cite: 1, 2, 4, 5, 6, 7]
-
-ارفعيه كـ **`contact.html`** في جذر مستودع `ORGA-DU1` واضغطي **Commit changes**.
