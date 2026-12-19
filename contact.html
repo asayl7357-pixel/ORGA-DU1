@@ -29,19 +29,19 @@ body {
   padding: 0 24px;
 }
 
-/* الهيرو بصورة تواصل معنا (واضحة + نصوص يمين) */
+/* الهيرو بصورة تواصل معنا (نصوص في المنتصف) */
 .contact-hero {
   position: relative;
   min-height: 370px;
   display: flex;
   align-items: center;
+  justify-content: center;
   background-color: #0d2b57;
   background-image:
     linear-gradient(
-      270deg,
-      rgba(9, 29, 58, 0.92) 0%,
-      rgba(13, 43, 87, 0.72) 48%,
-      rgba(13, 43, 87, 0.14) 100%
+      180deg,
+      rgba(13, 43, 87, 0.34) 0%,
+      rgba(9, 29, 58, 0.56) 100%
     ),
     url('riyadh-growth.jpg');
   background-size: cover;
@@ -55,12 +55,16 @@ body {
   position: relative;
   z-index: 2;
   width: 100%;
-  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
 .hero-eyebrow {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 12px;
   color: #e0f2fe;
   font-size: 16px;
@@ -71,27 +75,27 @@ body {
 .hero-eyebrow span.line {
   width: 48px;
   height: 2px;
-  background: #7dd3fc;
+  background: #bae6fd;
 }
 
 .contact-hero h1 {
-  font-size: 46px;
+  font-size: 48px;
   font-weight: 800;
   color: #ffffff;
   margin-bottom: 14px;
   line-height: 1.3;
-  text-align: right;
+  text-align: center;
 }
 
 .contact-hero p {
   font-size: 18px;
-  color: #f1f5f9;
-  max-width: 620px;
+  color: #f8fafc;
+  max-width: 640px;
   line-height: 1.85;
-  text-align: right;
+  text-align: center;
 }
 
-/* بطاقات التواصل الثلاث */
+/* بطاقات التواصل الثلاث (البريد ثم الرقم ثم الموقع) */
 .contact-cards-section {
   padding: 44px 0 26px;
 }
@@ -186,7 +190,6 @@ body {
   align-items: stretch;
 }
 
-/* العمود البصري الجانبي بالصورة الأصلية (في اليمين) */
 .message-visual-pane {
   position: relative;
   order: 1;
@@ -352,6 +355,7 @@ body {
 
 .footer-row {
   display: flex;
+  flex-direction: row-reverse;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
@@ -360,6 +364,7 @@ body {
 
 .compliance-badges {
   display: flex;
+  flex-direction: row-reverse;
   align-items: center;
   flex-wrap: wrap;
   gap: 34px;
@@ -433,8 +438,10 @@ body {
   flex-direction: column;
   align-items: flex-start;
   gap: 12px;
-  padding-right: 36px;
-  border-right: 1px solid #cbd5e1;
+  padding-left: 36px;
+  border-left: 1px solid #cbd5e1;
+  padding-right: 0;
+  border-right: none;
 }
 
 .footer-social > span {
@@ -491,10 +498,15 @@ body {
     order: 2;
   }
 
-  .footer-social {
-    border-right: none;
-    padding-right: 0;
+  .footer-row,
+  .compliance-badges {
+    flex-direction: column;
     align-items: flex-start;
+  }
+
+  .footer-social {
+    border-left: none;
+    padding-left: 0;
   }
 }
 
@@ -547,23 +559,23 @@ body {
   </div>
 </section>
 
-<!-- بطاقات التواصل -->
+<!-- بطاقات التواصل (البريد ثم الرقم ثم الموقع) -->
 <section class="contact-cards-section">
   <div class="contact-container">
     <div class="contact-cards-grid">
 
-      <!-- موقعنا -->
+      <!-- البريد الإلكتروني -->
       <div class="contact-info-card">
         <div class="contact-icon-circle" aria-hidden="true">
           <svg viewBox="0 0 24 24">
-            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-            <circle cx="12" cy="10" r="3"/>
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
           </svg>
         </div>
         <div class="contact-card-body">
-          <h3>موقعنا</h3>
-          <p>مكة المكرمة<br>المملكة العربية السعودية</p>
-          <a class="contact-card-link" href="https://maps.google.com/?q=Makkah+Saudi+Arabia">عرض الموقع عبر الخريطة ←</a>
+          <h3>البريد الإلكتروني</h3>
+          <p><span class="ltr-num">info@orga-du.com</span></p>
+          <a class="contact-card-link" href="mailto:info@orga-du.com?subject=%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%20ORGA%20DU">راسلنا عبر البريد ←</a>
         </div>
       </div>
 
@@ -584,18 +596,18 @@ body {
         </div>
       </div>
 
-      <!-- البريد الإلكتروني -->
+      <!-- موقعنا -->
       <div class="contact-info-card">
         <div class="contact-icon-circle" aria-hidden="true">
           <svg viewBox="0 0 24 24">
-            <rect x="2" y="4" width="20" height="16" rx="2"/>
-            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
           </svg>
         </div>
         <div class="contact-card-body">
-          <h3>البريد الإلكتروني</h3>
-          <p><span class="ltr-num">info@orga-du.com</span></p>
-          <a class="contact-card-link" href="mailto:info@orga-du.com?subject=%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%20ORGA%20DU">راسلنا عبر البريد ←</a>
+          <h3>موقعنا</h3>
+          <p>مكة المكرمة<br>المملكة العربية السعودية</p>
+          <a class="contact-card-link" href="https://maps.google.com/?q=Makkah+Saudi+Arabia">عرض الموقع عبر الخريطة ←</a>
         </div>
       </div>
 
@@ -678,26 +690,6 @@ body {
 <!-- الفوتر السفلي -->
 <footer class="org-footer">
   <div class="contact-container footer-row">
-    <div class="compliance-badges">
-      <div class="zatca-badge">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 2l8 4v6c0 5.5-3.4 8.7-8 10-4.6-1.3-8-4.5-8-10V6l8-4z"/>
-          <path d="M9 12l2 2 4-4"/>
-        </svg>
-        <span>هيئة الزكاة والضريبة والجمارك</span>
-      </div>
-
-      <div class="vat-badge">
-        <div class="vat-top">ضريبة<br>القيمة<br>المضافة</div>
-        <div class="vat-bottom">VAT</div>
-      </div>
-
-      <div class="vision-badge">
-        <strong>2030</strong>
-        <span>رؤية السعودية</span>
-      </div>
-    </div>
-
     <div class="footer-social">
       <span>تواصل معنا</span>
       <div class="social-icons">
@@ -725,6 +717,26 @@ body {
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
           </svg>
         </a>
+      </div>
+    </div>
+
+    <div class="compliance-badges">
+      <div class="vision-badge">
+        <strong>2030</strong>
+        <span>رؤية السعودية</span>
+      </div>
+
+      <div class="vat-badge">
+        <div class="vat-top">ضريبة<br>القيمة<br>المضافة</div>
+        <div class="vat-bottom">VAT</div>
+      </div>
+
+      <div class="zatca-badge">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2l8 4v6c0 5.5-3.4 8.7-8 10-4.6-1.3-8-4.5-8-10V6l8-4z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+        <span>هيئة الزكاة والضريبة والجمارك</span>
       </div>
     </div>
   </div>
@@ -758,6 +770,6 @@ document.getElementById('contactForm').addEventListener('submit', function (e) {
 </script>
 </body>
 </html>
-```[cite: 1, 2, 4, 5, 6]
+```[cite: 1, 2, 4, 5, 6, 7]
 
-ارفعيه كـ **`contact.html`** في جذر مستودع `ORGA-DU1` واضغطي **Commit changes**، ثم افتحي الصفحة في نافذة تصفح خفي للتحقق من محاذاة اليمين وموقع صورة البريد.
+ارفعيه كـ **`contact.html`** في جذر مستودع `ORGA-DU1` واضغطي **Commit changes**.
