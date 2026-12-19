@@ -25,18 +25,43 @@ body {
   padding: 0 24px;
 }
 
-/* الهيرو */
+/* الهيرو بعرض كامل */
 .about-hero {
-  background: linear-gradient(135deg, #f3f7fd 0%, #e4eefb 100%);
-  padding: 56px 0 48px;
+  position: relative;
+  min-height: 440px;
+  display: flex;
+  align-items: center;
   overflow: hidden;
+  background: linear-gradient(135deg, #f3f7fd 0%, #e4eefb 100%);
 }
 
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  align-items: center;
-  gap: 40px;
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+
+.about-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(243, 247, 253, 0.25) 0%, rgba(243, 247, 253, 0.88) 55%, rgba(243, 247, 253, 0.96) 100%);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 64px 0;
+}
+
+.hero-text {
+  max-width: 600px;
 }
 
 .hero-text h1 {
@@ -51,16 +76,6 @@ body {
   font-size: 18px;
   line-height: 1.85;
   color: #334155;
-  max-width: 560px;
-}
-
-.hero-visual img {
-  width: 100%;
-  max-width: 520px;
-  height: auto;
-  display: block;
-  margin: 0 auto;
-  border-radius: 18px;
 }
 
 /* من نحن */
@@ -131,14 +146,6 @@ body {
   width: 32px;
   height: 32px;
   fill: #0d2347;
-}
-
-.circle-icon.outline svg {
-  fill: none;
-  stroke: #0d2347;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 /* قيمنا ومبادئنا */
@@ -325,7 +332,14 @@ body {
 }
 
 @media (max-width: 960px) {
-  .hero-grid,
+  .about-hero {
+    min-height: 360px;
+  }
+
+  .about-hero::after {
+    background: rgba(243, 247, 253, 0.86);
+  }
+
   .vision-grid,
   .journey-grid,
   .split-grid {
@@ -383,13 +397,11 @@ body {
 
 <!-- الهيرو -->
 <section class="about-hero">
-  <div class="about-container hero-grid">
+  <img class="hero-bg" src="watermarked_img_14506453465100964534.jpg" alt="تصميم الهيرو لصفحة عن ORGA">
+  <div class="about-container hero-content">
     <div class="hero-text">
       <h1>شريكك المثالي<br>في رحلة النجاح الرقمي</h1>
       <p>نقدم حلولاً برمجية وتقنية متكاملة تساعد الشركات والمؤسسات على تطوير أعمالها وتحقيق أهدافها.</p>
-    </div>
-    <div class="hero-visual">
-      <img src="cloud-solutions.png" alt="الحلول السحابية والبرمجية من ORGA">
     </div>
   </div>
 </section>
@@ -404,7 +416,7 @@ body {
       <div class="vision-card">
         <div>
           <h3>رؤيتنا</h3>
-          <p>أن تكون من الشركات الرائدة في تقديم الحلول التقنية والبرمجية المبتكرة.</p>
+          <p>أن نكون من الشركات الرائدة في تقديم الحلول التقنية والبرمجية المبتكرة.</p>
         </div>
         <div class="circle-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24">
@@ -514,7 +526,7 @@ body {
       <div>
         <h2 class="side-title">فريقنا <span class="dash"></span></h2>
         <div class="split-content">
-          <p>يضم فريق ORGA مجموعة من الكفاءات والخبرات المتخصصة في مجال التقنية والبرمجيات. يعملون بروح الفريق لنقديم أفضل الحلول والخدمات.</p>
+          <p>يضم فريق ORGA مجموعة من الكفاءات والخبرات المتخصصة في مجال التقنية والبرمجيات. يعملون بروح الفريق لتقديم أفضل الحلول والخدمات.</p>
           <div class="split-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24">
               <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
