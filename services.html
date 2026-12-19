@@ -1,1 +1,607 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>خدماتنا | ORGA DU</title><link rel="stylesheet" href="style.css"></head><body><header><div class="container head"><a class="brand" href="index.html"><span class="gear">⚙</span> ORGA<b>DU</b></a><button class="menu" aria-label="فتح القائمة">☰</button><nav class="nav"><a class="" href="index.html">الرئيسية</a><a class="" href="about.html">عن ORGA</a><a class="active" href="services.html">خدماتنا</a><a class="" href="index.html#pricing">الأسعار</a><a class="" href="index.html#blog">المدونة</a><a class="" href="contact.html">تواصل معنا</a></nav><button class="login" data-login>تسجيل الدخول</button></div></header><section class="banner"><div class="container"><h1>خدماتنا</h1><p>حلول تقنية متكاملة تدعم تطور منشأتك</p></div></section><main><section class="section"><div class="container"><div class="section-title"><span class="eyebrow">خدمات ORGA DU</span><h2>كل ما تحتاجه لتطوير أعمالك</h2><p>نقدم مجموعة من الخدمات التقنية التي تساعدك على إدارة أعمالك بثقة وكفاءة.</p></div><div class="grid"><article class="card"><div class="card-body"><div class="iconbox">▣</div><h3>تقنية الأنظمة</h3><p>تطوير وتوفير أنظمة رقمية لإدارة العمليات والبيانات بما يتناسب مع طبيعة نشاط المنشأة.</p></div></article><article class="card"><div class="card-body"><div class="iconbox">⌘</div><h3>الدعم الفني</h3><p>مساندة تقنية ومتابعة للمشكلات لضمان استمرارية العمل ورفع كفاءة الأنظمة.</p></div></article><article class="card"><div class="card-body"><div class="iconbox">♙</div><h3>التدريب</h3><p>تدريب المستخدمين على الأنظمة والأدوات الرقمية لتعزيز الاستفادة منها.</p></div></article><article class="card"><div class="card-body"><div class="iconbox">◈</div><h3>الاستشارات التقنية</h3><p>تحليل الاحتياجات وتقديم التوصيات المناسبة لتطوير البنية التقنية.</p></div></article><article class="card"><div class="card-body"><div class="iconbox">⌁</div><h3>أمن المعلومات</h3><p>ممارسات وحلول تساهم في حماية البيانات وتعزيز موثوقية بيئة العمل.</p></div></article><article class="card"><div class="card-body"><div class="iconbox">▤</div><h3>إدارة الأعمال</h3><p>تنظيم البيانات والتقارير ومتابعة مؤشرات الأداء لدعم اتخاذ القرار.</p></div></article></div></div></section><section class="section soft"><div class="container feature-row"><img src="assets/security.png"><div><span class="eyebrow">حلول آمنة</span><h2>تقنية موثوقة لبيئة عمل أكثر استقراراً</h2><p>نساعدك على الاستفادة من الحلول الرقمية مع مراعاة حماية المعلومات وسهولة الوصول وإدارة الصلاحيات.</p><a class="primary" href="contact.html">اطلب استشارة</a></div></div></section></main><footer><div class="container"><div class="footgrid"><div><div class="footbrand">⚙ ORGA DU</div><p>حلول تقنية متكاملة تساعد أعمالك على النمو والتحول الرقمي بكفاءة وأمان.</p></div><div><h3>روابط سريعة</h3><div class="footlinks"><a href="index.html">الرئيسية</a><a href="about.html">عن ORGA</a><a href="services.html">خدماتنا</a><a href="contact.html">تواصل معنا</a></div></div><div><h3>تواصل معنا</h3><div class="footlinks"><a href="mailto:info@orga-du.com">info@orga-du.com</a><a href="tel:+966555897291">+966 55 589 7291</a><a href="https://www.instagram.com/digitlupgrade/" target="_blank">Instagram</a><a href="https://x.com/DigitlUpgrade" target="_blank">X</a></div></div></div><div class="copyright">© 2026 ORGA DU — جميع الحقوق محفوظة | نواكب رؤية المملكة 2030</div></div></footer><div class="modal" id="loginModal"><div class="modal-box"><button class="close" data-close>×</button><h2>تسجيل الدخول</h2><p>واجهة الدخول جاهزة للربط بنظام حسابات الموقع.</p><div class="field"><label>البريد الإلكتروني</label><input type="email" placeholder="name@example.com"></div><div class="field"><label>كلمة المرور</label><input type="password" placeholder="••••••••"></div><button class="primary" onclick="alert('يلزم ربط الموقع بخدمة حسابات لتفعيل تسجيل الدخول.')">دخول</button></div></div><script src="script.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خدماتنا | ORGA DU</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Cairo', Arial, sans-serif;
+  background: #f4f7fb;
+  color: #0d2347;
+}
+
+.services-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* الهيرو */
+.services-hero {
+  position: relative;
+  min-height: 410px;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #dcebfa 0%, #eef5fc 55%, #cfe2f7 100%);
+  background-image: url('cloud-solutions.png');
+  background-size: cover;
+  background-position: left center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  padding: 56px 0;
+}
+
+.services-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(220, 235, 250, 0.15) 0%,
+    rgba(235, 244, 252, 0.72) 48%,
+    rgba(244, 248, 253, 0.96) 100%
+  );
+  z-index: 1;
+}
+
+.services-hero .services-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.hero-box {
+  max-width: 600px;
+}
+
+.eyebrow-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #0d2347;
+  margin-bottom: 12px;
+}
+
+.eyebrow-row .bar {
+  width: 48px;
+  height: 3px;
+  border-radius: 4px;
+  background: #1686c5;
+}
+
+.hero-box h1 {
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1.32;
+  color: #0d2347;
+  margin-bottom: 18px;
+}
+
+.hero-box p {
+  font-size: 18px;
+  line-height: 1.85;
+  color: #1e293b;
+  margin-bottom: 26px;
+}
+
+.dark-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #0d2347;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 13px 32px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  transition: background 0.25s ease;
+}
+
+.dark-cta-btn:hover {
+  background: #1686c5;
+}
+
+/* قسم خدماتنا */
+.services-section {
+  background: #ffffff;
+  padding: 64px 0 72px;
+}
+
+.center-heading {
+  text-align: center;
+  margin-bottom: 44px;
+}
+
+.english-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #1686c5;
+  margin-bottom: 8px;
+}
+
+.english-tag .line {
+  width: 44px;
+  height: 2px;
+  background: #93c5fd;
+}
+
+.center-heading h2 {
+  font-size: 36px;
+  font-weight: 800;
+  color: #0d2347;
+  margin-bottom: 10px;
+}
+
+.center-heading p {
+  font-size: 17px;
+  color: #334155;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+.service-card {
+  background: #e9f0fb;
+  border: 1px solid rgba(13, 35, 71, 0.08);
+  border-radius: 18px;
+  padding: 32px 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  box-shadow: 0 10px 26px rgba(13, 35, 71, 0.04);
+}
+
+.service-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.service-top h3 {
+  font-size: 28px;
+  font-weight: 800;
+  color: #0d2347;
+  margin-bottom: 10px;
+}
+
+.service-top p {
+  font-size: 16px;
+  line-height: 1.75;
+  color: #1e293b;
+}
+
+.service-icon-box {
+  width: 82px;
+  height: 82px;
+  min-width: 82px;
+  border-radius: 16px;
+  background: #d8e5f8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.service-icon-box svg {
+  width: 42px;
+  height: 42px;
+  stroke: #1686c5;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.service-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #0f4c81;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 700;
+  width: fit-content;
+}
+
+.service-link:hover {
+  color: #1686c5;
+}
+
+/* لماذا ORGA DU */
+.why-section {
+  position: relative;
+  background: linear-gradient(90deg, #071b38 0%, #0d2b57 55%, #081e3f 100%);
+  color: #ffffff;
+  padding: 54px 0;
+  overflow: hidden;
+}
+
+.why-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('dashboard-orga.png');
+  background-size: cover;
+  background-position: left center;
+  opacity: 0.14;
+  z-index: 0;
+}
+
+.why-section .services-container {
+  position: relative;
+  z-index: 1;
+}
+
+.why-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 34px;
+}
+
+.why-title-row .line {
+  width: 64px;
+  height: 3px;
+  background: #38bdf8;
+  border-radius: 4px;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+}
+
+.why-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 8px 18px;
+  border-left: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.why-item:last-child {
+  border-left: none;
+}
+
+.why-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: rgba(22, 134, 197, 0.22);
+  border: 1px solid rgba(125, 211, 252, 0.45);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.why-icon svg {
+  width: 28px;
+  height: 28px;
+  stroke: #38bdf8;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.why-item span {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #ffffff;
+}
+
+/* البانر السفلي */
+.bottom-banner {
+  position: relative;
+  min-height: 250px;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #dcebfa 0%, #eef5fc 60%, #c8def5 100%);
+  background-image: url('growth-roadmap.png');
+  background-size: cover;
+  background-position: left center;
+  overflow: hidden;
+  padding: 48px 0;
+}
+
+.bottom-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(220, 235, 250, 0.25) 0%,
+    rgba(238, 245, 252, 0.82) 45%,
+    rgba(246, 249, 253, 0.96) 100%
+  );
+  z-index: 1;
+}
+
+.bottom-banner .services-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.bottom-banner h2 {
+  font-size: 42px;
+  font-weight: 800;
+  color: #0d2347;
+  margin-bottom: 12px;
+}
+
+.bottom-banner h2 span {
+  color: #1686c5;
+}
+
+.bottom-banner p {
+  font-size: 20px;
+  color: #1e293b;
+}
+
+@media (max-width: 1024px) {
+  .why-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .why-item:nth-child(2) {
+    border-left: none;
+  }
+}
+
+@media (max-width: 820px) {
+  .services-grid,
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .why-item {
+    border-left: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    padding-bottom: 18px;
+  }
+
+  .why-item:last-child {
+    border-bottom: none;
+  }
+
+  .hero-box h1,
+  .bottom-banner h2 {
+    font-size: 34px;
+  }
+
+  .service-top {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container head">
+    <a class="brand" href="index.html">
+      <span class="gear">⚙</span> ORGA<b>DU</b>
+    </a>
+    <button class="menu" aria-label="فتح القائمة">☰</button>
+    <nav class="nav">
+      <a href="index.html">الرئيسية</a>
+      <a href="about.html">عن ORGA</a>
+      <a class="active" href="services.html">خدماتنا</a>
+      <a href="index.html#pricing">الأسعار</a>
+      <a href="index.html#blog">المدونة</a>
+      <a href="contact.html">تواصل معنا</a>
+    </nav>
+    <button class="login" data-login>تسجيل الدخول</button>
+  </div>
+</header>
+
+<!-- الهيرو -->
+<section class="services-hero">
+  <div class="services-container">
+    <div class="hero-box">
+      <div class="eyebrow-row">
+        <span>خدماتنا</span>
+        <span class="bar"></span>
+      </div>
+      <h1>حلول متكاملة<br>لدعم نمو أعمالك</h1>
+      <p>نقدم مجموعة من الخدمات التقنية المصممة خصيصاً لتلبية احتياجاتك، وتعزيز كفاءة أعمالك وتحقيق أهدافك بكل سهولة.</p>
+      <a class="dark-cta-btn" href="#services-list">اكتشف خدماتنا</a>
+    </div>
+  </div>
+</section>
+
+<!-- قائمة الخدمات -->
+<section class="services-section" id="services-list">
+  <div class="services-container">
+    <div class="center-heading">
+      <div class="english-tag">
+        <span class="line"></span>
+        <span>OUR SERVICES</span>
+        <span class="line"></span>
+      </div>
+      <h2>خدماتنا</h2>
+      <p>مجموعة من الخدمات الاحترافية التي تساعدك على إدارة أعمالك بكفاءة وفعالية.</p>
+    </div>
+
+    <div class="services-grid">
+      <!-- تهيئة الأنظمة -->
+      <article class="service-card">
+        <div class="service-top">
+          <div>
+            <h3>تهيئة الأنظمة</h3>
+            <p>إعداد الأنظمة بما يتناسب مع طبيعة عملك واحتياجاتك.</p>
+          </div>
+          <div class="service-icon-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+            </svg>
+          </div>
+        </div>
+        <a class="service-link" href="contact.html">معرفة المزيد ←</a>
+      </article>
+
+      <!-- الدعم الفني -->
+      <article class="service-card">
+        <div class="service-top">
+          <div>
+            <h3>الدعم الفني</h3>
+            <p>مساندة سريعة وحلول فعالة لكل استفساراتك التقنية.</p>
+          </div>
+          <div class="service-icon-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+              <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+            </svg>
+          </div>
+        </div>
+        <a class="service-link" href="contact.html">معرفة المزيد ←</a>
+      </article>
+
+      <!-- التدريب -->
+      <article class="service-card">
+        <div class="service-top">
+          <div>
+            <h3>التدريب</h3>
+            <p>برامج تدريبية متخصصة لتمكين فريق عملك من استخدام الأنظمة.</p>
+          </div>
+          <div class="service-icon-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+        </div>
+        <a class="service-link" href="contact.html">معرفة المزيد ←</a>
+      </article>
+
+      <!-- الاستشارات التقنية -->
+      <article class="service-card">
+        <div class="service-top">
+          <div>
+            <h3>الاستشارات التقنية</h3>
+            <p>استشارات متخصصة لمساعدتك في اتخاذ القرار التقني الأمثل.</p>
+          </div>
+          <div class="service-icon-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              <path d="M8 10h.01M12 10h.01M16 10h.01"/>
+            </svg>
+          </div>
+        </div>
+        <a class="service-link" href="contact.html">معرفة المزيد ←</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- لماذا ORGA DU -->
+<section class="why-section">
+  <div class="services-container">
+    <div class="why-title-row">
+      <span>لماذا ORGA DU؟</span>
+      <span class="line"></span>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6l7-3z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <span>أمان عالي<br>وموثوقية تامة</span>
+      </div>
+
+      <div class="why-item">
+        <div class="why-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
+          </svg>
+        </div>
+        <span>دعم سريع<br>ومستمر</span>
+      </div>
+
+      <div class="why-item">
+        <div class="why-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+        </div>
+        <span>خبرة وكفاءة<br>في حلول الأعمال</span>
+      </div>
+
+      <div class="why-item">
+        <div class="why-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M11 12h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 14"/>
+            <path d="m7 15 1.8 1.8c.4.4 1 .6 1.6.6H18c1.1 0 2-.9 2-2v-4a2 2 0 0 0-2-2h-2"/>
+          </svg>
+        </div>
+        <span>شريك تقني<br>لنجاحك</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- البانر السفلي -->
+<section class="bottom-banner">
+  <div class="services-container">
+    <h2>حلول تقنية <span>تصنع الفرق</span></h2>
+    <p>نبتكر حلولاً رقمية تساعد أعمالك على التطور والنمو.</p>
+  </div>
+</section>
+
+<div class="modal" id="loginModal">
+  <div class="modal-box">
+    <button class="close" data-close>×</button>
+    <h2>تسجيل الدخول</h2>
+    <p>واجهة الدخول جاهزة للربط بنظام حسابات الموقع.</p>
+    <div class="field">
+      <label>البريد الإلكتروني</label>
+      <input type="email" placeholder="name@example.com">
+    </div>
+    <div class="field">
+      <label>كلمة المرور</label>
+      <input type="password" placeholder="••••••••">
+    </div>
+    <button class="primary" onclick="alert('يلزم ربط الموقع بخدمة حسابات لتفعيل تسجيل الدخول.')">دخول</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
