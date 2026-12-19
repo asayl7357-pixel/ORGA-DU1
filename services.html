@@ -224,24 +224,25 @@ body {
 /* لماذا ORGA DU */
 .why-section {
   position: relative;
-  min-height: 300px;
+  min-height: 310px;
   display: flex;
   align-items: center;
   background-color: #071b38;
   background-image:
     linear-gradient(
       90deg,
-      rgba(6, 22, 48, 0.25) 0%,
-      rgba(7, 29, 63, 0.78) 42%,
-      rgba(5, 20, 44, 0.96) 100%
+      rgba(5, 19, 41, 0.25) 0%,
+      rgba(6, 25, 55, 0.52) 50%,
+      rgba(5, 19, 41, 0.68) 100%
     ),
-    url('security.png');
+    url('security_2.jpg');
   background-size: cover;
-  background-position: left center;
+  background-position: center;
   background-repeat: no-repeat;
   color: #ffffff;
   padding: 52px 0;
   overflow: hidden;
+  text-align: center;
 }
 
 .why-section .services-container {
@@ -253,11 +254,12 @@ body {
 .why-title-row {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
   gap: 14px;
   font-size: 32px;
   font-weight: 800;
   margin-bottom: 34px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
 }
 
 .why-title-row .line {
@@ -313,6 +315,7 @@ body {
   font-weight: 700;
   line-height: 1.5;
   color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
 }
 
 /* البانر السفلي */
@@ -321,17 +324,19 @@ body {
   min-height: 280px;
   display: flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   background-color: #e6f0fa;
   background-image:
     linear-gradient(
       90deg,
-      rgba(220, 236, 252, 0.12) 0%,
-      rgba(235, 245, 254, 0.78) 46%,
-      rgba(245, 249, 254, 0.98) 100%
+      rgba(220, 236, 252, 0.35) 0%,
+      rgba(235, 245, 254, 0.72) 50%,
+      rgba(245, 249, 254, 0.88) 100%
     ),
     url('cloud-solutions.png');
   background-size: cover;
-  background-position: left center;
+  background-position: center;
   background-repeat: no-repeat;
   overflow: hidden;
   padding: 54px 0;
@@ -341,6 +346,9 @@ body {
   position: relative;
   z-index: 1;
   width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .bottom-banner h2 {
