@@ -25,23 +25,57 @@ body {
   padding: 0 24px;
 }
 
-/* الهيرو بعرض كامل بدون طبقة تعتيم */
+/* الهيرو بعرض كامل */
 .about-hero {
   position: relative;
-  width: 100%;
+  min-height: 440px;
+  display: flex;
+  align-items: center;
   overflow: hidden;
-  background: #eef4fb;
+  background: linear-gradient(135deg, #f3f7fd 0%, #e4eefb 100%);
 }
 
 .hero-bg {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
-  display: block;
+  height: 100%;
   object-fit: cover;
+  object-position: center;
+  z-index: 0;
 }
 
 .about-hero::after {
-  content: none;
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(243, 247, 253, 0.25) 0%, rgba(243, 247, 253, 0.88) 55%, rgba(243, 247, 253, 0.96) 100%);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 64px 0;
+}
+
+.hero-text {
+  max-width: 600px;
+}
+
+.hero-text h1 {
+  font-size: 46px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: #0d2347;
+  margin-bottom: 18px;
+}
+
+.hero-text p {
+  font-size: 18px;
+  line-height: 1.85;
+  color: #334155;
 }
 
 /* من نحن */
@@ -298,10 +332,22 @@ body {
 }
 
 @media (max-width: 960px) {
+  .about-hero {
+    min-height: 360px;
+  }
+
+  .about-hero::after {
+    background: rgba(243, 247, 253, 0.86);
+  }
+
   .vision-grid,
   .journey-grid,
   .split-grid {
     grid-template-columns: 1fr;
+  }
+
+  .hero-text h1 {
+    font-size: 34px;
   }
 
   .values-grid {
@@ -351,7 +397,13 @@ body {
 
 <!-- الهيرو -->
 <section class="about-hero">
-  <img class="hero-bg" src="watermarked_img_14241303127004851442.jpg" alt="عن ORGA - شريكك المثالي في رحلة النجاح الرقمي">
+  <img class="hero-bg" src="watermarked_img_14506453465100964534.jpg" alt="تصميم الهيرو لصفحة عن ORGA">
+  <div class="about-container hero-content">
+    <div class="hero-text">
+      <h1>شريكك المثالي<br>في رحلة النجاح الرقمي</h1>
+      <p>نقدم حلولاً برمجية وتقنية متكاملة تساعد الشركات والمؤسسات على تطوير أعمالها وتحقيق أهدافها.</p>
+    </div>
+  </div>
 </section>
 
 <!-- من نحن + رؤيتنا ورسالتنا -->
@@ -509,6 +561,3 @@ body {
 <script src="script.js"></script>
 </body>
 </html>
-```[cite: 4]
-
-تم إزالة طبقة التدرج التي كانت تخفي الصورة، واستخدام `watermarked_img_14241303127004851442.jpg` بعرض كامل مع تصحيح الـ CSS reset (`*`) وتعديل الأخطاء النصية[cite: 4]. إذا ظهر شريط علوي مكرر مع صورة الهيرو، أخبرني لأخفي `<header>` في هذه الصفحة فقط.
