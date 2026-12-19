@@ -4,8 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>عن ORGA | ORGA DU</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 
 <style>
@@ -15,7 +13,9 @@
   box-sizing: border-box;
 }
 
-body {
+html, body {
+  width: 100%;
+  min-height: 100%;
   font-family: 'Cairo', Arial, sans-serif;
   background: #f6f8fc;
   color: #0d2347;
@@ -32,10 +32,7 @@ body {
 /* الهيدر */
 header {
   background: #ffffff;
-  border-bottom: 1px solid rgba(13, 35, 71, 0.08);
-  position: sticky;
-  top: 0;
-  z-index: 50;
+  border-bottom: 1px solid rgba(13, 35, 71, 0.1);
 }
 
 .head {
@@ -101,28 +98,23 @@ header {
   cursor: pointer;
 }
 
-/* الهيرو بعرض كامل بدون طبقة تعتيم */
+/* الهيرو بعرض كامل */
 .about-hero {
-  position: relative;
   width: 100%;
+  background: linear-gradient(135deg, #f3f7fd 0%, #e4eefb 100%);
   overflow: hidden;
-  background: #eef4fb;
-  z-index: 1;
 }
 
 .hero-bg {
   width: 100%;
   height: auto;
   display: block;
-  object-fit: cover;
 }
 
 /* من نحن */
 .who-section {
   background: #f6f8fc;
   padding: 52px 0 40px;
-  position: relative;
-  z-index: 2;
 }
 
 .who-section h2 {
@@ -193,8 +185,6 @@ header {
 .values-section {
   background: #ffffff;
   padding: 64px 0 48px;
-  position: relative;
-  z-index: 2;
 }
 
 .section-heading {
@@ -257,8 +247,6 @@ header {
 .journey-section {
   background: #ffffff;
   padding: 40px 0 56px;
-  position: relative;
-  z-index: 2;
 }
 
 .journey-grid {
@@ -294,3 +282,54 @@ header {
 
 .journey-visual img {
   width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 16px;
+}
+
+.navy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #0d2347;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 12px 26px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  transition: background 0.25s ease;
+}
+
+.navy-btn:hover {
+  background: #1686c5;
+}
+
+/* إنجازاتنا وفريقنا */
+.bottom-split {
+  background: #ffffff;
+  padding: 20px 0 72px;
+}
+
+.split-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  align-items: stretch;
+}
+
+.split-box {
+  padding: 12px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.split-box:first-child {
+  border-left: 1px solid #94a3b8;
+}
+
+.split-content {
+  display: flex;
+  align-items: center;
+  justify-content
