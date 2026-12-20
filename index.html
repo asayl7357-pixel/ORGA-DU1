@@ -55,13 +55,19 @@ body {
   );
 }
 
-/* شريحة المستشفيات بدون صورة */
+/* شريحة المستشفيات بصورة واضحة وتباين عالٍ للنص */
 .slide.slide-medical {
-  background: linear-gradient(135deg, #091d3a 0%, #102b59 55%, #1686c5 100%) !important;
+  background: url('hospital-orga.png.jpeg') center / cover no-repeat !important;
 }
 
 .slide.slide-medical::before {
-  display: none;
+  display: block;
+  background: linear-gradient(
+    90deg,
+    rgba(6, 38, 25, 0.22) 0%,
+    rgba(6, 38, 25, 0.78) 52%,
+    rgba(6, 38, 25, 0.92) 100%
+  );
 }
 
 /* الشريحة الأولى (حلول الأعمال): تخطيط Figma (نصوص يمين + صورة يسار + مستطيل سفلي) */
@@ -434,7 +440,7 @@ body {
       </div>
 
       <div class="business-visual">
-        <img src="digital-solutions.png" alt="لوحة حلول الأعمال ORGA" loading="eager" decoding="async">
+        <img src="dashboard-orga.jpg" alt="لوحة حلول الأعمال ORGA" loading="eager" decoding="async">
       </div>
     </div>
 
@@ -479,7 +485,7 @@ body {
     </div>
   </div>
 
-  <!-- 2. نظام ORGA للعيادات والمستشفيات (بدون صورة) -->
+  <!-- 2. نظام ORGA للعيادات والمستشفيات -->
   <div class="slide slide-medical">
     <div class="content">
       <span class="badge">نظام ORGA للعيادات</span>
@@ -587,7 +593,7 @@ function show(n) {
 function startAutoSlide() {
   slideInterval = setInterval(() => {
     show((current + 1) % 4);
-  }, 3000);
+  }, 4000);
 }
 
 function resetInterval() {
@@ -606,4 +612,4 @@ startAutoSlide();
 </script>
 
 </body>
-</html>  
+</html>
