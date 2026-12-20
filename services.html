@@ -229,7 +229,7 @@ body {
   min-height: 310px;
   display: flex;
   align-items: center;
-  background-color: #071b38;
+  background: linear-gradient(90deg, #072859 0%, #051d42 60%, #031530 100%);
   color: #ffffff;
   padding: 52px 0;
   overflow: hidden;
@@ -238,13 +238,33 @@ body {
 
 .why-bg-img {
   position: absolute;
-  inset: 0;
-  width: 100%;
+  top: 0;
+  left: 0;
+  width: 58%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: left center;
   z-index: 0;
   pointer-events: none;
+}
+
+.why-fallback-art {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 58%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.why-section.is-fallback .why-bg-img {
+  display: none;
+}
+
+.why-section.is-fallback .why-fallback-art {
+  display: block;
 }
 
 .why-section::after {
@@ -253,9 +273,10 @@ body {
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(5, 19, 41, 0.22) 0%,
-    rgba(6, 25, 55, 0.48) 50%,
-    rgba(5, 19, 41, 0.65) 100%
+    rgba(5, 22, 48, 0.08) 0%,
+    rgba(5, 23, 52, 0.62) 44%,
+    rgba(4, 21, 47, 0.96) 64%,
+    #031530 100%
   );
   z-index: 1;
   pointer-events: none;
@@ -270,7 +291,7 @@ body {
 .why-title-row {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 14px;
   font-size: 32px;
   font-weight: 800;
@@ -412,6 +433,16 @@ body {
   .services-grid,
   .why-grid {
     grid-template-columns: 1fr;
+  }
+
+  .why-bg-img,
+  .why-fallback-art {
+    width: 100%;
+    opacity: 0.35;
+  }
+
+  .why-title-row {
+    justify-content: center;
   }
 
   .why-item {
@@ -559,8 +590,39 @@ body {
 </section>
 
 <!-- لماذا ORGA DU -->
-<section class="why-section">
-  <img class="why-bg-img" src="security_2.jpg" alt="" aria-hidden="true">
+<section class="why-section" id="whyOrgaSection">
+  <img
+    class="why-bg-img"
+    src="security_2.jpg"
+    alt=""
+    aria-hidden="true"
+    onerror="if (!this.dataset.f1) { this.dataset.f1='1'; this.src='why-orga-du.png'; } else if (!this.dataset.f2) { this.dataset.f2='1'; this.src='why-orga-du.jpg'; } else { document.getElementById('whyOrgaSection').classList.add('is-fallback'); }"
+  >
+  <svg class="why-fallback-art" viewBox="0 0 720 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="whyBgGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#0b3b78"/>
+        <stop offset="100%" stop-color="#061d40"/>
+      </linearGradient>
+    </defs>
+    <rect width="720" height="320" fill="url(#whyBgGrad)"/>
+    <circle cx="170" cy="120" r="115" fill="#1686c5" fill-opacity="0.16"/>
+    <g stroke="#38bdf8" stroke-opacity="0.45" fill="#0d2f63" fill-opacity="0.65">
+      <rect x="85" y="75" width="96" height="86" rx="14"/>
+      <rect x="210" y="60" width="110" height="84" rx="14"/>
+      <rect x="350" y="96" width="92" height="94" rx="14"/>
+    </g>
+    <g fill="none" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M133 98l26 11v20c0 16-11 26-26 31-15-5-26-15-26-31v-20z"/>
+      <path d="M122 124l7 7 15-15"/>
+      <path d="M252 114c0-14 11-24 25-24 13 0 23 8 24 20 8 2 14 9 14 18 0 10-8 18-18 18h-41c-10 0-18-8-18-18 0-8 5-14 12-14z"/>
+      <path d="M265 117v-14l10-10 10 10v14"/>
+      <rect x="374" y="114" width="44" height="16" rx="4"/>
+      <rect x="374" y="138" width="44" height="16" rx="4"/>
+      <rect x="374" y="162" width="44" height="16" rx="4"/>
+    </g>
+    <path d="M40 278h240l26-36h250" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="2" fill="none"/>
+  </svg>
   <div class="services-container">
     <div class="why-title-row">
       <span>لماذا ORGA DU؟</span>
@@ -637,4 +699,4 @@ body {
 
 <script src="script.js"></script>
 </body>
-</html>  
+</html>
