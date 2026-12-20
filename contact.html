@@ -47,20 +47,11 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: left center;
+  object-position: right center;
   z-index: 0;
   pointer-events: none;
   opacity: 1;
   transition: opacity 0.25s ease;
-}
-
-.contact-hero-waves {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  pointer-events: none;
 }
 
 .contact-hero::after {
@@ -69,10 +60,10 @@ body {
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(232, 244, 255, 0.04) 0%,
-    rgba(232, 244, 255, 0.62) 34%,
-    rgba(232, 244, 255, 0.72) 66%,
-    rgba(232, 244, 255, 0.04) 100%
+    rgba(232, 244, 255, 0.06) 0%,
+    rgba(232, 244, 255, 0.58) 34%,
+    rgba(232, 244, 255, 0.68) 66%,
+    rgba(232, 244, 255, 0.06) 100%
   );
   z-index: 1;
   pointer-events: none;
@@ -582,16 +573,10 @@ body {
   <img
     class="contact-hero-bg"
     id="contactHeroImg"
-    src="clock-tower.jpg"
+    src="./riyadh-growth.png"
     alt="برج الساعة في مكة المكرمة"
     aria-hidden="true"
   >
-
-  <svg class="contact-hero-waves" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0,0 L760,0 C620,145 640,295 820,420 L0,420 Z" fill="rgba(232, 244, 255, 0.42)" />
-    <path d="M560,0 C450,150 490,305 690,420 L920,420 C760,290 740,140 870,0 Z" fill="rgba(66, 145, 224, 0.22)" />
-    <path d="M1040,420 C1120,270 1260,155 1440,115 L1440,420 Z" fill="rgba(21, 92, 173, 0.28)" />
-  </svg>
 
   <div class="contact-container">
     <div class="hero-eyebrow">
@@ -812,13 +797,12 @@ body {
   if (!hero || !img) return;
 
   const candidates = [
-    'clock-tower.jpg',
-    './clock-tower.jpg',
-    encodeURI('./تواصل معنا.jpg'),
-    encodeURI('تواصل معنا.jpg'),
     './riyadh-growth.png',
     'riyadh-growth.png',
-    'contact-banner.jpg'
+    './riyadh-growth.jpg',
+    'riyadh-growth.jpg',
+    'clock-tower.jpg',
+    encodeURI('./تواصل معنا.jpg')
   ];
   let idx = 0;
 
