@@ -29,7 +29,7 @@ body {
   padding: 0 24px;
 }
 
-/* الهيرو بصورة تواصل معنا (نصوص في المنتصف) */
+/* الهيرو بصورة برج الساعة مع طبقة سماوية فاتحة ونصوص كحلية مطابقة لـ Figma */
 .contact-hero {
   position: relative;
   min-height: 370px;
@@ -39,9 +39,10 @@ body {
   background-color: #dcebfa;
   background-image:
     linear-gradient(
-      180deg,
-      rgba(9, 29, 58, 0.14) 0%,
-      rgba(9, 29, 58, 0.34) 100%
+      90deg,
+      rgba(219, 235, 252, 0.88) 0%,
+      rgba(232, 243, 254, 0.72) 55%,
+      rgba(219, 235, 252, 0.22) 100%
     ),
     url('riyadh-growth.jpg');
   background-size: cover;
@@ -66,36 +67,33 @@ body {
   align-items: center;
   justify-content: center;
   gap: 12px;
-  color: #ffffff;
+  color: #0f4c81;
   font-size: 16px;
   font-weight: 700;
   margin-bottom: 12px;
-  text-shadow: 0 2px 10px rgba(9, 29, 58, 0.55);
 }
 
 .hero-eyebrow span.line {
   width: 48px;
   height: 2px;
-  background: #e0f2fe;
+  background: #1686c5;
 }
 
 .contact-hero h1 {
   font-size: 48px;
   font-weight: 800;
-  color: #ffffff;
+  color: #0d2347;
   margin-bottom: 14px;
   line-height: 1.3;
   text-align: center;
-  text-shadow: 0 2px 14px rgba(9, 29, 58, 0.55);
 }
 
 .contact-hero p {
   font-size: 18px;
-  color: #f8fafc;
+  color: #1e293b;
   max-width: 640px;
   line-height: 1.85;
   text-align: center;
-  text-shadow: 0 2px 12px rgba(9, 29, 58, 0.55);
 }
 
 /* بطاقات التواصل الثلاث (البريد ثم الرقم ثم الموقع) */
@@ -177,7 +175,7 @@ body {
   font-weight: 700;
 }
 
-/* قسم أرسل لنا رسالة مطابق لـ Figma (صورة البريد يمين + النموذج يسار) */
+/* قسم أرسل لنا رسالة مطابق لـ Figma (النموذج يمين + صورة البريد يسار) */
 .message-section {
   padding: 26px 0 56px;
 }
@@ -188,14 +186,23 @@ body {
   border-radius: 24px;
   padding: 18px;
   display: grid;
-  grid-template-columns: 0.84fr 1.16fr;
+  grid-template-columns: 1.16fr 0.84fr;
   gap: 18px;
   align-items: stretch;
 }
 
+.message-form-pane {
+  order: 1;
+  padding: 24px 22px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: right;
+}
+
 .message-visual-pane {
   position: relative;
-  order: 1;
+  order: 2;
   border-radius: 18px;
   background-color: #dbeafe;
   background-image: url('contact-mail.png');
@@ -206,15 +213,6 @@ body {
   overflow: hidden;
 }
 
-.message-form-pane {
-  order: 2;
-  padding: 18px 22px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  text-align: right;
-}
-
 .form-heading {
   display: inline-flex;
   align-items: center;
@@ -222,7 +220,9 @@ body {
   font-size: 28px;
   font-weight: 800;
   color: #0d2347;
+  margin-top: 4px;
   margin-bottom: 6px;
+  line-height: 1.4;
 }
 
 .form-heading .bar {
@@ -338,7 +338,7 @@ body {
   text-align: right;
 }
 
-/* الفوتر السفلي مع موجة blue-wave.png */
+/* الفوتر السفلي: تواصل معنا والأيقونات يمين، والشعارات يسار */
 .org-footer {
   position: relative;
   background-color: #f8fafc;
@@ -363,7 +363,7 @@ body {
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
+  direction: ltr; /* يثبت الشعارات يسار وتواصل معنا يمين بصرياً */
   gap: 28px;
 }
 
@@ -373,6 +373,24 @@ body {
   align-items: center;
   flex-wrap: wrap;
   gap: 34px;
+  order: 1; /* يسار */
+  direction: rtl;
+}
+
+.footer-divider {
+  width: 1px;
+  height: 56px;
+  background: #cbd5e1;
+  order: 2;
+}
+
+.footer-social {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  order: 3; /* يمين */
+  direction: rtl;
 }
 
 .zatca-badge {
@@ -438,17 +456,6 @@ body {
   color: #64748b;
 }
 
-.footer-social {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-  padding-left: 36px;
-  border-left: 1px solid #cbd5e1;
-  padding-right: 0;
-  border-right: none;
-}
-
 .footer-social > span {
   font-size: 15px;
   font-weight: 800;
@@ -495,23 +502,31 @@ body {
     grid-template-columns: 1fr;
   }
 
-  .message-visual-pane {
+  .message-form-pane {
     order: 1;
   }
 
-  .message-form-pane {
+  .message-visual-pane {
     order: 2;
   }
 
-  .footer-row,
-  .compliance-badges {
+  .footer-row {
     flex-direction: column;
-    align-items: flex-start;
+    direction: rtl;
+    align-items: center;
   }
 
+  .compliance-badges,
   .footer-social {
-    border-left: none;
-    padding-left: 0;
+    order: unset;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .footer-divider {
+    width: 100%;
+    max-width: 240px;
+    height: 1px;
   }
 }
 
@@ -588,190 +603,4 @@ body {
       <div class="contact-info-card">
         <div class="contact-icon-circle" aria-hidden="true">
           <svg viewBox="0 0 24 24">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-          </svg>
-        </div>
-        <div class="contact-card-body">
-          <h3>رقم الجوال</h3>
-          <p>
-            <span class="ltr-num">+966 55 589 2917</span><br>
-            <span class="ltr-num">+966 12 541 1115</span>
-          </p>
-          <a class="contact-card-link" href="tel:+966555892917">اتصل بنا ←</a>
-        </div>
-      </div>
-
-      <!-- موقعنا -->
-      <div class="contact-info-card">
-        <div class="contact-icon-circle" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-            <circle cx="12" cy="10" r="3"/>
-          </svg>
-        </div>
-        <div class="contact-card-body">
-          <h3>موقعنا</h3>
-          <p>مكة المكرمة<br>المملكة العربية السعودية</p>
-          <a class="contact-card-link" href="https://maps.google.com/?q=Makkah+Saudi+Arabia">عرض الموقع عبر الخريطة ←</a>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- أرسل لنا رسالة -->
-<section class="message-section">
-  <div class="contact-container">
-    <div class="message-shell">
-
-      <div class="message-visual-pane" role="img" aria-label="إرسال رسالة إلى ORGA DU"></div>
-
-      <div class="message-form-pane">
-        <div class="form-heading">
-          <span>أرسل لنا رسالة</span>
-          <span class="bar"></span>
-        </div>
-        <p class="form-subtitle">أخبرنا بما تحتاجه سنقوم بالرد عليك في أقرب وقت ممكن.</p>
-
-        <form id="contactForm">
-          <div class="form-row-2">
-            <div class="input-pill">
-              <span class="input-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                  <circle cx="12" cy="7" r="4"/>
-                </svg>
-              </span>
-              <input type="text" name="name" placeholder="الاسم الكامل *" required>
-            </div>
-
-            <div class="input-pill">
-              <span class="input-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <rect x="2" y="4" width="20" height="16" rx="2"/>
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-                </svg>
-              </span>
-              <input type="email" name="email" placeholder="البريد الإلكتروني *" required>
-            </div>
-          </div>
-
-          <div class="input-pill">
-            <span class="input-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-              </svg>
-            </span>
-            <input type="tel" name="phone" placeholder="رقم الجوال *" required>
-          </div>
-
-          <div class="input-pill">
-            <span class="input-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path d="M12 20h9"/>
-                <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
-              </svg>
-            </span>
-            <textarea name="message" placeholder="رسالتك..." required></textarea>
-          </div>
-
-          <button type="submit" class="submit-btn">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <line x1="22" y1="2" x2="11" y2="13"/>
-              <polygon points="22 2 15 22 11 13 2 9 22 2"/>
-            </svg>
-            <span>إرسال رسالة</span>
-          </button>
-
-          <div class="form-status" id="formStatus" role="status"></div>
-        </form>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- الفوتر السفلي -->
-<footer class="org-footer">
-  <div class="contact-container footer-row">
-    <div class="footer-social">
-      <span>تواصل معنا</span>
-      <div class="social-icons">
-        <a class="social-btn" href="mailto:info@orga-du.com?subject=%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%20ORGA%20DU" aria-label="البريد الإلكتروني">
-          <svg viewBox="0 0 24 24">
-            <rect x="2" y="4" width="20" height="16" rx="2"/>
-            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-          </svg>
-        </a>
-        <a class="social-btn" href="https://x.com/DigitlUpgrade" aria-label="منصة X">
-          <svg viewBox="0 0 24 24">
-            <path d="M4 4l16 16"/>
-            <path d="M20 4 4 20"/>
-          </svg>
-        </a>
-        <a class="social-btn" href="https://www.instagram.com/digitlupgrade/" aria-label="إنستغرام">
-          <svg viewBox="0 0 24 24">
-            <rect x="2" y="2" width="20" height="20" rx="5"/>
-            <circle cx="12" cy="12" r="4"/>
-            <circle cx="17.5" cy="6.5" r="1"/>
-          </svg>
-        </a>
-        <a class="social-btn" href="tel:+966555892917" aria-label="اتصال هاتفي">
-          <svg viewBox="0 0 24 24">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-          </svg>
-        </a>
-      </div>
-    </div>
-
-    <div class="compliance-badges">
-      <div class="vision-badge">
-        <strong>2030</strong>
-        <span>رؤية السعودية</span>
-      </div>
-
-      <div class="vat-badge">
-        <div class="vat-top">ضريبة<br>القيمة<br>المضافة</div>
-        <div class="vat-bottom">VAT</div>
-      </div>
-
-      <div class="zatca-badge">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 2l8 4v6c0 5.5-3.4 8.7-8 10-4.6-1.3-8-4.5-8-10V6l8-4z"/>
-          <path d="M9 12l2 2 4-4"/>
-        </svg>
-        <span>هيئة الزكاة والضريبة والجمارك</span>
-      </div>
-    </div>
-  </div>
-</footer>
-
-<div class="modal" id="loginModal">
-  <div class="modal-box">
-    <button class="close" data-close>×</button>
-    <h2>تسجيل الدخول</h2>
-    <p>واجهة الدخول جاهزة للربط بنظام حسابات الموقع.</p>
-    <div class="field">
-      <label>البريد الإلكتروني</label>
-      <input type="email" placeholder="name@example.com">
-    </div>
-    <div class="field">
-      <label>كلمة المرور</label>
-      <input type="password" placeholder="••••••••">
-    </div>
-    <button class="primary" onclick="alert('يلزم ربط الموقع بخدمة حسابات لتفعيل تسجيل الدخول.')">دخول</button>
-  </div>
-</div>
-
-<script src="script.js"></script>
-<script>
-document.getElementById('contactForm').addEventListener('submit', function (e) {
-  e.preventDefault();
-  const status = document.getElementById('formStatus');
-  status.textContent = 'تم استلام رسالتك بنجاح. اربطي النموذج بـ Formspree أو بريد خادم لتفعيل الإرسال الفعلي.';
-  this.reset();
-});
-</script>
-</body>
-</html>
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.4
