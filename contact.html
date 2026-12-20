@@ -52,6 +52,24 @@ body {
   pointer-events: none;
 }
 
+.contact-hero-fallback {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.contact-hero.no-img .contact-hero-bg {
+  display: none;
+}
+
+.contact-hero.no-img .contact-hero-fallback {
+  display: block;
+}
+
 .contact-hero::after {
   content: "";
   position: absolute;
@@ -677,14 +695,36 @@ body {
 </header>
 
 <!-- الهيرو -->
-<section class="contact-hero">
+<section class="contact-hero" id="contactHero">
   <img
     class="contact-hero-bg"
-    src="riyadh-growth.png"
+    id="contactHeroImg"
+    src="./riyadh-growth.png"
     alt=""
     aria-hidden="true"
-    onerror="if (!this.dataset.f1) { this.dataset.f1='1'; this.src='riyadh-growth.jpg'; } else if (!this.dataset.f2) { this.dataset.f2='1'; this.src='contact-banner.jpg'; } else { this.style.display='none'; }"
   >
+
+  <svg class="contact-hero-fallback" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="skyGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#e3f1ff"/>
+        <stop offset="55%" stop-color="#cfe6fc"/>
+        <stop offset="100%" stop-color="#7eb8ee"/>
+      </linearGradient>
+    </defs>
+    <rect width="1440" height="420" fill="url(#skyGrad)"/>
+    <path d="M0 320 Q 320 120 680 280 T 1440 210 L 1440 420 L 0 420 Z" fill="#ffffff" fill-opacity="0.38"/>
+    <path d="M-40 420 Q 260 220 540 420 Z" fill="#2563eb" fill-opacity="0.22"/>
+    <g fill="#64748b" fill-opacity="0.32" transform="translate(1090, 48)">
+      <rect x="75" y="135" width="70" height="237" rx="4"/>
+      <rect x="92" y="72" width="36" height="65"/>
+      <polygon points="110,8 92,72 128,72"/>
+      <circle cx="110" cy="104" r="14" fill="#e3f1ff" fill-opacity="0.7"/>
+      <rect x="18" y="235" width="54" height="137"/>
+      <rect x="148" y="220" width="60" height="152"/>
+    </g>
+  </svg>
+
   <div class="contact-container">
     <div class="hero-eyebrow">
       <span class="line"></span>
@@ -945,6 +985,30 @@ body {
 
 <script src="script.js"></script>
 <script>
+(function () {
+  const hero = document.getElementById('contactHero');
+  const img = document.getElementById('contactHeroImg');
+  if (!hero || !img) return;
+
+  const candidates = [
+    './riyadh-growth.png',
+    'riyadh-growth.png',
+    'riyadh-growth.PNG',
+    'riyadh-growth.jpg',
+    'contact-banner.jpg'
+  ];
+  let idx = 0;
+
+  img.addEventListener('error', function () {
+    idx += 1;
+    if (idx < candidates.length) {
+      img.src = candidates[idx];
+    } else {
+      hero.classList.add('no-img');
+    }
+  });
+})();
+
 document.getElementById('contactForm').addEventListener('submit', function (e) {
   e.preventDefault();
   const status = document.getElementById('formStatus');
