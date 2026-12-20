@@ -193,7 +193,7 @@ body {
   font-weight: 700;
 }
 
-/* قسم أرسل لنا رسالة مطابق لـ Figma (صورة البريد يمين + النموذج يسار) */
+/* قسم أرسل لنا رسالة مطابق لـ Figma (صورة البريد ملاصقة للحدود + النموذج يسار) */
 .message-section {
   padding: 26px 0 56px;
 }
@@ -202,30 +202,33 @@ body {
   background: #ffffff;
   border: 1.5px solid #93c5fd;
   border-radius: 24px;
-  padding: 18px;
+  padding: 0;
   display: grid;
-  grid-template-columns: 0.84fr 1.16fr;
-  gap: 18px;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 0;
   align-items: stretch;
+  overflow: hidden;
 }
 
 .message-visual-pane {
   position: relative;
   order: 1;
-  border-radius: 18px;
+  border-radius: 0;
   background-color: #dbeafe;
   background-image: url('contact-mail.png');
-  background-size: 100% 100% !important;
+  background-size: cover !important;
   background-position: center;
   background-repeat: no-repeat;
-  min-height: 390px;
+  min-height: 430px;
+  height: 100%;
+  width: 100%;
   overflow: hidden;
   padding: 0 !important;
 }
 
 .message-form-pane {
   order: 2;
-  padding: 18px 22px;
+  padding: 32px 34px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -258,7 +261,7 @@ body {
 
 .form-row-2 {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
   margin-bottom: 14px;
 }
@@ -267,6 +270,7 @@ body {
   position: relative;
   display: flex;
   align-items: center;
+  width: 100%;
   margin-bottom: 14px;
 }
 
@@ -514,6 +518,7 @@ body {
 
   .message-visual-pane {
     order: 1;
+    min-height: 280px;
   }
 
   .message-form-pane {
@@ -542,7 +547,7 @@ body {
   }
 
   .message-form-pane {
-    padding: 14px 8px;
+    padding: 20px 14px;
   }
 }
 </style>
