@@ -114,7 +114,7 @@ body {
 
 /* بطاقات التواصل الثلاث (البريد ثم الرقم ثم الموقع) */
 .contact-cards-section {
-  padding: 44px 0 26px;
+  padding: 44px 0 22px;
 }
 
 .contact-cards-grid {
@@ -124,7 +124,7 @@ body {
 }
 
 .contact-info-card {
-  background: #ffffff;
+  background: linear-gradient(180deg, #f5f9fe 0%, #e7f1fc 100%);
   border: 1px solid #93c5fd;
   border-radius: 18px;
   padding: 22px 24px;
@@ -189,6 +189,113 @@ body {
   text-decoration: none;
   font-size: 14px;
   font-weight: 700;
+}
+
+/* مربع الخريطة لموقع المكان */
+.map-section {
+  padding: 8px 0 26px;
+}
+
+.map-shell {
+  background: #ffffff;
+  border: 1.5px solid #93c5fd;
+  border-radius: 24px;
+  padding: 22px;
+  box-shadow: 0 10px 26px rgba(13, 35, 71, 0.04);
+}
+
+.map-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.map-title-group h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 25px;
+  font-weight: 800;
+  color: #0d2347;
+  margin-bottom: 4px;
+}
+
+.map-title-group h2 .bar {
+  width: 48px;
+  height: 3px;
+  border-radius: 4px;
+  background: #1686c5;
+}
+
+.map-title-group p {
+  font-size: 14px;
+  color: #475569;
+}
+
+.map-arrow-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #091d3a;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.map-arrow-btn:hover {
+  background: #1686c5;
+  transform: translateY(-2px);
+}
+
+.map-arrow-btn .arrow-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.map-frame-box {
+  position: relative;
+  width: 100%;
+  height: 330px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #bfdbfe;
+  background: linear-gradient(135deg, #e7f1fc 0%, #dbeafe 100%);
+}
+
+.map-frame-box iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.map-overlay-cta {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(9, 29, 58, 0.94);
+  color: #ffffff;
+  text-decoration: none;
+  padding: 11px 18px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(9, 29, 58, 0.25);
+}
+
+.map-overlay-cta:hover {
+  background: #1686c5;
 }
 
 /* قسم أرسل لنا رسالة مطابق لـ Figma (صورة البريد يمين + النموذج يسار) */
@@ -541,6 +648,10 @@ body {
   .message-form-pane {
     padding: 14px 8px;
   }
+
+  .map-frame-box {
+    height: 270px;
+  }
 }
 </style>
 </head>
@@ -633,10 +744,57 @@ body {
         <div class="contact-card-body">
           <h3>موقعنا</h3>
           <p>مكة المكرمة<br>المملكة العربية السعودية</p>
-          <a class="contact-card-link" href="https://maps.google.com/?q=Makkah+Saudi+Arabia">عرض الموقع عبر الخريطة ←</a>
+          <a class="contact-card-link" href="https://maps.app.goo.gl/CG2LusEAxHj5E8Q87?g_st=ic" target="_blank" rel="noopener noreferrer">عرض الموقع عبر الخريطة ←</a>
         </div>
       </div>
 
+    </div>
+  </div>
+</section>
+
+<!-- مربع الخريطة لموقع المكان -->
+<section class="map-section" id="location-map">
+  <div class="contact-container">
+    <div class="map-shell">
+      <div class="map-header">
+        <div class="map-title-group">
+          <h2>
+            <span>موقعنا على الخريطة</span>
+            <span class="bar"></span>
+          </h2>
+          <p>مكة المكرمة، المملكة العربية السعودية — اضغط على السهم للانتقال المباشر إلى الموقع.</p>
+        </div>
+
+        <a
+          class="map-arrow-btn"
+          href="https://maps.app.goo.gl/CG2LusEAxHj5E8Q87?g_st=ic"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="الانتقال إلى موقعنا على خرائط جوجل"
+        >
+          <span>فتح الموقع في الخريطة</span>
+          <span class="arrow-icon" aria-hidden="true">←</span>
+        </a>
+      </div>
+
+      <div class="map-frame-box">
+        <iframe
+          src="https://www.google.com/maps?q=Makkah%2C%20Saudi%20Arabia&output=embed"
+          title="خريطة موقع ORGA DU في مكة المكرمة"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+
+        <a
+          class="map-overlay-cta"
+          href="https://maps.app.goo.gl/CG2LusEAxHj5E8Q87?g_st=ic"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>الاتجاهات عبر Google Maps</span>
+          <span aria-hidden="true">←</span>
+        </a>
+      </div>
     </div>
   </div>
 </section>
