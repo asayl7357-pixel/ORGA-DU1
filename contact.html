@@ -32,11 +32,11 @@ body {
 /* الهيرو بصورة تواصل معنا: تدرج سماوي فاتح ونصوص كحلية في المنتصف */
 .contact-hero {
   position: relative;
-  min-height: 370px;
+  min-height: 380px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(90deg, #dceeff 0%, #c4e1fb 48%, #8fc5f5 100%);
+  background: linear-gradient(90deg, #9acbf6 0%, #c8e3fb 34%, #dceeff 62%, #8ec2f2 100%);
   overflow: hidden;
   padding: 56px 0;
 }
@@ -50,10 +50,12 @@ body {
   object-position: right center;
   z-index: 0;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
 }
 
 .contact-hero-fallback {
-  display: none;
+  display: block;
   position: absolute;
   inset: 0;
   width: 100%;
@@ -62,12 +64,12 @@ body {
   pointer-events: none;
 }
 
-.contact-hero.no-img .contact-hero-bg {
-  display: none;
+.contact-hero.has-img .contact-hero-bg {
+  opacity: 1;
 }
 
-.contact-hero.no-img .contact-hero-fallback {
-  display: block;
+.contact-hero.has-img .contact-hero-fallback {
+  display: none;
 }
 
 .contact-hero::after {
@@ -76,10 +78,10 @@ body {
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(232, 244, 255, 0.08) 0%,
-    rgba(222, 239, 255, 0.56) 35%,
-    rgba(225, 241, 255, 0.68) 65%,
-    rgba(166, 212, 250, 0.08) 100%
+    rgba(225, 241, 255, 0.04) 0%,
+    rgba(225, 241, 255, 0.62) 34%,
+    rgba(225, 241, 255, 0.72) 66%,
+    rgba(225, 241, 255, 0.04) 100%
   );
   z-index: 1;
   pointer-events: none;
@@ -231,11 +233,12 @@ body {
   border-radius: 18px;
   background-color: #dbeafe;
   background-image: url('contact-mail.png');
-  background-size: cover;
+  background-size: 100% 100% !important;
   background-position: center;
   background-repeat: no-repeat;
   min-height: 390px;
   overflow: hidden;
+  padding: 0 !important;
 }
 
 .message-form-pane {
@@ -589,29 +592,41 @@ body {
     class="contact-hero-bg"
     id="contactHeroImg"
     src="./riyadh-growth.png"
-    alt=""
+    alt="برج الساعة في مكة المكرمة"
     aria-hidden="true"
   >
 
   <svg class="contact-hero-fallback" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs>
-      <linearGradient id="skyGrad" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#e3f1ff"/>
-        <stop offset="55%" stop-color="#cfe6fc"/>
-        <stop offset="100%" stop-color="#7eb8ee"/>
+      <linearGradient id="figmaSky" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#89bef0"/>
+        <stop offset="45%" stop-color="#d2e8fc"/>
+        <stop offset="78%" stop-color="#e3f1fe"/>
+        <stop offset="100%" stop-color="#7eb7ee"/>
+      </linearGradient>
+      <linearGradient id="curveBlue" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#2b79c2" stop-opacity="0.45"/>
+        <stop offset="100%" stop-color="#70b2ec" stop-opacity="0.12"/>
       </linearGradient>
     </defs>
-    <rect width="1440" height="420" fill="url(#skyGrad)"/>
-    <path d="M0 320 Q 320 120 680 280 T 1440 210 L 1440 420 L 0 420 Z" fill="#ffffff" fill-opacity="0.38"/>
-    <path d="M-40 420 Q 260 220 540 420 Z" fill="#2563eb" fill-opacity="0.22"/>
-    <g fill="#64748b" fill-opacity="0.32" transform="translate(1090, 48)">
-      <rect x="75" y="135" width="70" height="237" rx="4"/>
-      <rect x="92" y="72" width="36" height="65"/>
-      <polygon points="110,8 92,72 128,72"/>
-      <circle cx="110" cy="104" r="14" fill="#e3f1ff" fill-opacity="0.7"/>
-      <rect x="18" y="235" width="54" height="137"/>
-      <rect x="148" y="220" width="60" height="152"/>
+    <rect width="1440" height="420" fill="url(#figmaSky)"/>
+    <path d="M-60 420 C 120 120, 420 60, 680 420 Z" fill="url(#curveBlue)"/>
+    <path d="M-120 310 C 150 180, 390 250, 560 420 L -120 420 Z" fill="#3a86cf" fill-opacity="0.22"/>
+    <path d="M880 0 C 980 170, 1180 250, 1460 190 L 1460 0 Z" fill="#ffffff" fill-opacity="0.22"/>
+    <g transform="translate(1090, 16)" opacity="0.88">
+      <rect x="0" y="255" width="58" height="150" fill="#6f89a6"/>
+      <rect x="52" y="220" width="64" height="185" fill="#7f98b5"/>
+      <rect x="195" y="232" width="62" height="173" fill="#738dab"/>
+      <rect x="248" y="268" width="54" height="137" fill="#647d9b"/>
+      <rect x="110" y="148" width="90" height="257" fill="#8ea4bd"/>
+      <rect x="126" y="84" width="58" height="68" fill="#a2b5ca"/>
+      <circle cx="155" cy="118" r="21" fill="#eef6ff" stroke="#5b738f" stroke-width="3"/>
+      <line x1="155" y1="118" x2="155" y2="105" stroke="#0d2347" stroke-width="2.5"/>
+      <line x1="155" y1="118" x2="166" y2="122" stroke="#0d2347" stroke-width="2.5"/>
+      <polygon points="155,14 131,84 179,84" fill="#738dab"/>
+      <path d="M155 0 A10 10 0 1 0 163 14 A8 8 0 1 1 155 0 Z" fill="#d4af37"/>
     </g>
+    <ellipse cx="720" cy="210" rx="340" ry="135" fill="#eaf4fe" fill-opacity="0.72"/>
   </svg>
 
   <div class="contact-container">
@@ -841,12 +856,16 @@ body {
   ];
   let idx = 0;
 
+  img.addEventListener('load', function () {
+    hero.classList.add('has-img');
+  });
+
   img.addEventListener('error', function () {
     idx += 1;
     if (idx < candidates.length) {
       img.src = candidates[idx];
     } else {
-      hero.classList.add('no-img');
+      hero.classList.remove('has-img');
     }
   });
 })();
@@ -860,3 +879,4 @@ document.getElementById('contactForm').addEventListener('submit', function (e) {
 </script>
 </body>
 </html>
+```[cite: 2, 3, 5]
