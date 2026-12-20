@@ -17,7 +17,6 @@
 
 html,
 body {
-  width: 100%;
   max-width: 100%;
   overflow-x: hidden;
   font-family: 'Cairo', Arial, sans-serif;
@@ -32,25 +31,54 @@ body {
   padding: 0 24px;
 }
 
-/* الهيرو بتخطيط عمودين ثابت (النص يمين + صورة اللابتوب يسار) بدون قص */
+/* الهيرو بعرض كامل */
 .about-hero {
+  position: relative;
+  min-height: 440px;
   width: 100%;
-  background: linear-gradient(90deg, #dce8f8 0%, #eef4fc 52%, #f6f9fe 100%);
-  padding: 48px 0;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
   overflow: hidden;
+  background: linear-gradient(90deg, #dce8f8 0%, #eef4fc 52%, #f6f9fe 100%);
 }
 
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  align-items: center;
-  gap: 32px;
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 56%;
+  height: 100%;
+  right: auto;
+  left: 0;
+  object-fit: contain;
+  object-position: left center;
+  z-index: 0;
+}
+
+.about-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(243, 247, 253, 0) 0%,
+    rgba(243, 247, 253, 0.15) 42%,
+    rgba(243, 247, 253, 0.92) 64%,
+    rgba(243, 247, 253, 0.99) 100%
+  );
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 64px 0;
 }
 
 .hero-text {
-  width: 100%;
-  max-width: 560px;
-  text-align: right;
+  max-width: 540px;
+  margin-inline-start: auto;
 }
 
 .hero-text h1 {
@@ -59,27 +87,13 @@ body {
   line-height: 1.35;
   color: #0d2347;
   margin-bottom: 18px;
+  word-break: break-word;
 }
 
 .hero-text p {
   font-size: 18px;
   line-height: 1.85;
   color: #334155;
-}
-
-.hero-visual {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.hero-visual img {
-  width: 100%;
-  max-width: 540px;
-  height: auto;
-  display: block;
-  object-fit: contain;
 }
 
 /* من نحن */
@@ -106,9 +120,9 @@ body {
 /* رؤيتنا ورسالتنا */
 .vision-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 24px;
-  width: 100%;
+  min-width: 0;
 }
 
 .vision-card {
@@ -122,6 +136,7 @@ body {
   gap: 20px;
   box-shadow: 0 8px 24px rgba(13, 35, 71, 0.04);
   min-width: 0;
+  transform: none;
 }
 
 .vision-card h3 {
@@ -354,20 +369,33 @@ header .nav {
 }
 
 @media (max-width: 960px) {
-  .hero-grid,
+  .about-hero {
+    min-height: 360px;
+  }
+
+  .hero-bg {
+    width: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0.35;
+  }
+
+  .about-hero::after {
+    background: rgba(243, 247, 253, 0.78);
+  }
+
+  .hero-text {
+    margin-inline-start: 0;
+  }
+
   .vision-grid,
   .journey-grid,
   .split-grid {
     grid-template-columns: 1fr;
   }
 
-  .hero-text {
-    max-width: 100%;
-    text-align: center;
-  }
-
   .hero-text h1 {
-    font-size: 32px;
+    font-size: 34px;
   }
 
   .values-grid {
@@ -417,13 +445,11 @@ header .nav {
 
 <!-- الهيرو -->
 <section class="about-hero">
-  <div class="about-container hero-grid">
+  <img class="hero-bg" src="digital-solutions.png" alt="تصميم الهيرو لصفحة عن ORGA">
+  <div class="about-container hero-content">
     <div class="hero-text">
       <h1>شريكك المثالي<br>في رحلة النجاح الرقمي</h1>
       <p>نقدم حلولاً برمجية وتقنية متكاملة تساعد الشركات والمؤسسات على تطوير أعمالها وتحقيق أهدافها.</p>
-    </div>
-    <div class="hero-visual">
-      <img src="digital-solutions.png" alt="تصميم الهيرو لصفحة عن ORGA">
     </div>
   </div>
 </section>
@@ -560,4 +586,26 @@ header .nav {
         <a class="navy-btn" href="contact.html">تعرف على فريقنا ←</a>
       </div>
     </div>
-    
+  </div>
+</section>
+
+<div class="modal" id="loginModal">
+  <div class="modal-box">
+    <button class="close" data-close>×</button>
+    <h2>تسجيل الدخول</h2>
+    <p>واجهة الدخول جاهزة للربط بنظام حسابات الموقع.</p>
+    <div class="field">
+      <label>البريد الإلكتروني</label>
+      <input type="email" placeholder="name@example.com">
+    </div>
+    <div class="field">
+      <label>كلمة المرور</label>
+      <input type="password" placeholder="••••••••">
+    </div>
+    <button class="primary" onclick="alert('يلزم ربط الموقع بخدمة حسابات لتفعيل تسجيل الدخول.')">دخول</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html> 
