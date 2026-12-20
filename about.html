@@ -31,43 +31,47 @@ body {
   padding: 0 24px;
 }
 
-/* الهيرو: مستطيل كامل بتدرج فيقما، صورة اللابتوب يسار بتفاصيلها، والكلام يمين */
+/* الهيرو بنفس أسلوب خدماتنا: صورة ممتدة يسار + تدرج ناعم يمين للنص */
 .about-hero {
   position: relative;
   min-height: 440px;
   width: 100%;
-  max-width: 100%;
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  display: flex;
   align-items: center;
-  gap: 28px;
   overflow: hidden;
-  background: linear-gradient(90deg, #c9dcf7 0%, #dce8f9 26%, #edf3fc 58%, #f7faff 100%);
+  background: #eef4fc;
 }
 
 .hero-bg {
-  position: relative;
-  grid-column: 1;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  max-height: 440px;
-  object-fit: contain;
+  object-fit: cover;
   object-position: left center;
-  mix-blend-mode: multiply;
-  z-index: 1;
+  z-index: 0;
   display: block;
 }
 
 .about-hero::after {
-  display: none;
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(238, 244, 252, 0) 0%,
+    rgba(238, 244, 252, 0.08) 44%,
+    rgba(246, 249, 254, 0.88) 63%,
+    rgba(246, 249, 254, 0.99) 76%
+  );
+  z-index: 1;
 }
 
 .hero-content {
   position: relative;
-  grid-column: 2;
   z-index: 2;
   width: 100%;
-  padding: 56px 24px 56px 48px;
+  padding: 64px 0;
 }
 
 .hero-text {
@@ -365,23 +369,16 @@ header .nav {
 
 @media (max-width: 960px) {
   .about-hero {
-    grid-template-columns: 1fr;
-    gap: 12px;
     min-height: 360px;
   }
 
   .hero-bg {
-    grid-column: auto;
-    width: 100%;
-    max-height: 260px;
-    object-fit: contain;
-    mix-blend-mode: normal;
-    opacity: 1;
+    object-position: center;
+    opacity: 0.35;
   }
 
-  .hero-content {
-    grid-column: auto;
-    padding: 16px 20px 36px;
+  .about-hero::after {
+    background: rgba(246, 249, 254, 0.82);
   }
 
   .hero-text {
@@ -446,7 +443,7 @@ header .nav {
 <!-- الهيرو -->
 <section class="about-hero">
   <img class="hero-bg" src="digital-solutions.png" alt="تصميم الهيرو لصفحة عن ORGA" onerror="this.onerror=null;this.src='digital-solutions.jpg';">
-  <div class="hero-content">
+  <div class="about-container hero-content">
     <div class="hero-text">
       <h1>شريكك المثالي<br>في رحلة النجاح الرقمي</h1>
       <p>نقدم حلولاً برمجية وتقنية متكاملة تساعد الشركات والمؤسسات على تطوير أعمالها وتحقيق أهدافها.</p>
