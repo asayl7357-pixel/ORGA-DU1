@@ -55,13 +55,19 @@ body {
   );
 }
 
-/* شريحة المستشفيات بدون صورة */
+/* شريحة المستشفيات بصورة واضحة */
 .slide.slide-medical {
-  background: linear-gradient(135deg, #091d3a 0%, #102b59 55%, #1686c5 100%) !important;
+  background: url('hospital-orga.png.jpeg') center / cover no-repeat !important;
 }
 
 .slide.slide-medical::before {
-  display: none;
+  display: block;
+  background: linear-gradient(
+    90deg,
+    rgba(6, 38, 25, 0.22) 0%,
+    rgba(6, 38, 25, 0.78) 52%,
+    rgba(6, 38, 25, 0.92) 100%
+  );
 }
 
 /* الشريحة الأولى (حلول الأعمال): تخطيط Figma (نصوص يمين + صورة يسار + مستطيل سفلي) */
@@ -88,7 +94,12 @@ body {
   gap: 48px;
 }
 
+.business-layout .content {
+  order: 1;
+}
+
 .business-visual {
+  order: 2;
   position: relative;
   border-radius: 24px;
   overflow: hidden;
@@ -234,6 +245,7 @@ body {
 .business-bottom-bar {
   position: relative;
   z-index: 2;
+  direction: ltr;
   width: 100%;
   max-width: 1360px;
   margin: 28px auto 0;
@@ -254,12 +266,12 @@ body {
   justify-content: center;
   gap: 5px;
   padding: 4px 12px;
-  border-left: 1px solid rgba(16, 43, 89, 0.16);
+  border-right: 1px solid rgba(16, 43, 89, 0.16);
   text-align: center;
 }
 
 .bar-item:last-child {
-  border-left: none;
+  border-right: none;
 }
 
 .bar-icon {
@@ -343,7 +355,7 @@ body {
   }
 
   .bar-item:nth-child(3) {
-    border-left: none;
+    border-right: none;
   }
 }
 
@@ -362,6 +374,10 @@ body {
     gap: 24px;
   }
 
+  .business-layout .content {
+    order: 1;
+  }
+
   .business-visual {
     order: 2;
   }
@@ -372,7 +388,7 @@ body {
   }
 
   .bar-item {
-    border-left: none;
+    border-right: none;
     border-bottom: 1px solid rgba(16, 43, 89, 0.12);
     padding-bottom: 10px;
   }
@@ -479,7 +495,7 @@ body {
     </div>
   </div>
 
-  <!-- 2. نظام ORGA للعيادات والمستشفيات (بدون صورة) -->
+  <!-- 2. نظام ORGA للعيادات والمستشفيات -->
   <div class="slide slide-medical">
     <div class="content">
       <span class="badge">نظام ORGA للعيادات</span>
@@ -587,7 +603,7 @@ function show(n) {
 function startAutoSlide() {
   slideInterval = setInterval(() => {
     show((current + 1) % 4);
-  }, 3000);
+  }, 4000);
 }
 
 function resetInterval() {
