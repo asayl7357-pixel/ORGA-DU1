@@ -31,55 +31,68 @@ body {
   padding: 0 24px;
 }
 
-/* تحكم كامل داخل about.html: صورة يسار وكلام يمين بدون تداخل */
+/* الهيرو: مستطيل كامل بعرض الشاشة مثل خدماتنا */
 .about-hero {
   position: relative;
   min-height: 440px;
   width: 100%;
-  direction: ltr !important;
-  display: grid !important;
-  grid-template-columns: 56% 44% !important;
+  max-width: 100%;
+  direction: rtl !important;
+  display: flex !important;
   align-items: center !important;
-  gap: 24px !important;
   overflow: hidden !important;
-  background: linear-gradient(90deg, #dce8f8 0%, #eef4fc 52%, #f7faff 100%) !important;
+  background: #eef4fc !important;
 }
 
-.about-hero::before,
-.about-hero::after {
+.about-hero::before {
   content: none !important;
   display: none !important;
 }
 
-.about-hero .hero-bg {
-  position: static !important;
-  inset: auto !important;
-  grid-column: 1 !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  height: auto !important;
-  max-height: 420px !important;
-  object-fit: contain !important;
-  object-position: left center !important;
-  mix-blend-mode: multiply !important;
+.about-hero::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  background: linear-gradient(
+    90deg,
+    rgba(238, 244, 252, 0) 0%,
+    rgba(238, 244, 252, 0.08) 42%,
+    rgba(246, 249, 254, 0.88) 62%,
+    rgba(246, 249, 254, 0.99) 76%
+  ) !important;
   z-index: 1 !important;
+  pointer-events: none;
+}
+
+.about-hero .hero-bg {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: left center !important;
+  mix-blend-mode: normal !important;
+  opacity: 1 !important;
+  z-index: 0 !important;
   display: block !important;
 }
 
 .about-hero .hero-content {
-  position: static !important;
+  position: relative !important;
   inset: auto !important;
-  grid-column: 2 !important;
-  width: 100% !important;
-  padding: 48px 36px 48px 16px !important;
   z-index: 2 !important;
+  width: 100% !important;
+  padding: 64px 0 !important;
 }
 
 .about-hero .hero-text {
-  direction: rtl !important;
-  text-align: right !important;
   max-width: 540px !important;
-  margin: 0 0 0 auto !important;
+  margin-inline-start: auto !important;
+  margin-inline-end: 0 !important;
+  text-align: right !important;
 }
 
 .hero-text h1 {
@@ -371,22 +384,24 @@ header .nav {
 
 @media (max-width: 960px) {
   .about-hero {
-    grid-template-columns: 1fr !important;
     min-height: 360px !important;
   }
 
   .about-hero .hero-bg {
-    grid-column: 1 !important;
-    width: 100% !important;
-    max-height: 260px !important;
-    object-fit: contain !important;
-    mix-blend-mode: normal !important;
-    opacity: 1 !important;
+    object-position: center !important;
+    opacity: 0.35 !important;
+  }
+
+  .about-hero::after {
+    background: rgba(246, 249, 254, 0.82) !important;
   }
 
   .about-hero .hero-content {
-    grid-column: 1 !important;
-    padding: 20px !important;
+    padding: 40px 0 !important;
+  }
+
+  .about-hero .hero-text {
+    margin-inline-start: 0 !important;
   }
 
   .vision-grid,
@@ -447,7 +462,7 @@ header .nav {
 <!-- الهيرو -->
 <section class="about-hero">
   <img class="hero-bg" src="digital-solutions.png" alt="تصميم الهيرو لصفحة عن ORGA" onerror="this.onerror=null;this.src='digital-solutions.jpg';">
-  <div class="hero-content">
+  <div class="about-container hero-content">
     <div class="hero-text">
       <h1>شريكك المثالي<br>في رحلة النجاح الرقمي</h1>
       <p>نقدم حلولاً برمجية وتقنية متكاملة تساعد الشركات والمؤسسات على تطوير أعمالها وتحقيق أهدافها.</p>
