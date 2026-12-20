@@ -50,26 +50,8 @@ body {
   object-position: left center;
   z-index: 0;
   pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.25s ease;
-}
-
-.contact-hero-fallback {
-  display: block;
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.contact-hero.has-img .contact-hero-bg {
   opacity: 1;
-}
-
-.contact-hero.has-img .contact-hero-fallback {
-  display: none;
+  transition: opacity 0.25s ease;
 }
 
 .contact-hero-waves {
@@ -87,10 +69,10 @@ body {
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(225, 241, 255, 0.04) 0%,
-    rgba(225, 241, 255, 0.62) 34%,
-    rgba(225, 241, 255, 0.72) 66%,
-    rgba(225, 241, 255, 0.04) 100%
+    rgba(232, 244, 255, 0.04) 0%,
+    rgba(232, 244, 255, 0.62) 34%,
+    rgba(232, 244, 255, 0.72) 66%,
+    rgba(232, 244, 255, 0.04) 100%
   );
   z-index: 1;
   pointer-events: none;
@@ -600,7 +582,7 @@ body {
   <img
     class="contact-hero-bg"
     id="contactHeroImg"
-    src="./تواصل معنا.jpg"
+    src="clock-tower.jpg"
     alt="برج الساعة في مكة المكرمة"
     aria-hidden="true"
   >
@@ -609,39 +591,6 @@ body {
     <path d="M0,0 L760,0 C620,145 640,295 820,420 L0,420 Z" fill="rgba(232, 244, 255, 0.42)" />
     <path d="M560,0 C450,150 490,305 690,420 L920,420 C760,290 740,140 870,0 Z" fill="rgba(66, 145, 224, 0.22)" />
     <path d="M1040,420 C1120,270 1260,155 1440,115 L1440,420 Z" fill="rgba(21, 92, 173, 0.28)" />
-  </svg>
-
-  <svg class="contact-hero-fallback" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="figmaSky" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#89bef0"/>
-        <stop offset="45%" stop-color="#d2e8fc"/>
-        <stop offset="78%" stop-color="#e3f1fe"/>
-        <stop offset="100%" stop-color="#7eb7ee"/>
-      </linearGradient>
-      <linearGradient id="curveBlue" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#2b79c2" stop-opacity="0.45"/>
-        <stop offset="100%" stop-color="#70b2ec" stop-opacity="0.12"/>
-      </linearGradient>
-    </defs>
-    <rect width="1440" height="420" fill="url(#figmaSky)"/>
-    <path d="M-60 420 C 120 120, 420 60, 680 420 Z" fill="url(#curveBlue)"/>
-    <path d="M-120 310 C 150 180, 390 250, 560 420 L -120 420 Z" fill="#3a86cf" fill-opacity="0.22"/>
-    <path d="M880 0 C 980 170, 1180 250, 1460 190 L 1460 0 Z" fill="#ffffff" fill-opacity="0.22"/>
-    <g transform="translate(1090, 16)" opacity="0.88">
-      <rect x="0" y="255" width="58" height="150" fill="#6f89a6"/>
-      <rect x="52" y="220" width="64" height="185" fill="#7f98b5"/>
-      <rect x="195" y="232" width="62" height="173" fill="#738dab"/>
-      <rect x="248" y="268" width="54" height="137" fill="#647d9b"/>
-      <rect x="110" y="148" width="90" height="257" fill="#8ea4bd"/>
-      <rect x="126" y="84" width="58" height="68" fill="#a2b5ca"/>
-      <circle cx="155" cy="118" r="21" fill="#eef6ff" stroke="#5b738f" stroke-width="3"/>
-      <line x1="155" y1="118" x2="155" y2="105" stroke="#0d2347" stroke-width="2.5"/>
-      <line x1="155" y1="118" x2="166" y2="122" stroke="#0d2347" stroke-width="2.5"/>
-      <polygon points="155,14 131,84 179,84" fill="#738dab"/>
-      <path d="M155 0 A10 10 0 1 0 163 14 A8 8 0 1 1 155 0 Z" fill="#d4af37"/>
-    </g>
-    <ellipse cx="720" cy="210" rx="340" ry="135" fill="#eaf4fe" fill-opacity="0.72"/>
   </svg>
 
   <div class="contact-container">
@@ -863,12 +812,12 @@ body {
   if (!hero || !img) return;
 
   const candidates = [
-    './تواصل معنا.jpg',
-    'تواصل معنا.jpg',
+    'clock-tower.jpg',
+    './clock-tower.jpg',
+    encodeURI('./تواصل معنا.jpg'),
+    encodeURI('تواصل معنا.jpg'),
     './riyadh-growth.png',
     'riyadh-growth.png',
-    'riyadh-growth_2.jpg',
-    'riyadh-growth.jpg',
     'contact-banner.jpg'
   ];
   let idx = 0;
