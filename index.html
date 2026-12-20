@@ -55,21 +55,13 @@ body {
   );
 }
 
-/* شريحة المستشفيات بصورة hospital-orga.png.jpeg */
+/* شريحة المستشفيات بدون صورة */
 .slide.slide-medical {
-  background-image: url('hospital-orga.png.jpeg');
-  background-size: cover;
-  background-position: left center;
+  background: linear-gradient(135deg, #091d3a 0%, #102b59 55%, #1686c5 100%) !important;
 }
 
 .slide.slide-medical::before {
-  display: block;
-  background: linear-gradient(
-    90deg,
-    rgba(2, 44, 34, 0.08) 0%,
-    rgba(2, 44, 34, 0.45) 45%,
-    rgba(2, 44, 34, 0.88) 100%
-  );
+  display: none;
 }
 
 /* الشريحة الأولى (حلول الأعمال): تخطيط Figma (نصوص يمين + صورة يسار + مستطيل سفلي) */
@@ -110,7 +102,6 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
   display: block;
 }
 
@@ -314,3 +305,305 @@ body {
   position: absolute;
   bottom: 22px;
   right: 50%;
+  transform: translateX(50%);
+  z-index: 5;
+  display: flex;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.28);
+  padding: 8px 16px;
+  border-radius: 30px;
+  backdrop-filter: blur(5px);
+}
+
+.dots button {
+  width: 10px;
+  height: 10px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.dots button.active {
+  width: 28px;
+  border-radius: 10px;
+  background: #1686c5;
+}
+
+@keyframes fade {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
+
+@media(max-width:1100px) {
+  .business-bottom-bar {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .bar-item:nth-child(3) {
+    border-left: none;
+  }
+}
+
+@media(max-width:960px) {
+  .slider {
+    height: auto;
+    min-height: 560px;
+  }
+
+  .slide.slide-business {
+    padding: 28px 20px 72px;
+  }
+
+  .business-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .business-visual {
+    order: 2;
+  }
+
+  .business-bottom-bar {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 14px 16px;
+  }
+
+  .bar-item {
+    border-left: none;
+    border-bottom: 1px solid rgba(16, 43, 89, 0.12);
+    padding-bottom: 10px;
+  }
+
+  .content {
+    width: 100%;
+    padding: 36px 20px 72px;
+  }
+
+  .content h1 {
+    font-size: 30px;
+  }
+
+  .content p {
+    font-size: 15px;
+  }
+
+  .features-mini {
+    gap: 14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container head">
+    <a class="brand" href="index.html">
+      <span class="gear">⚙</span> ORGA<b>DU</b>
+    </a>
+    <button class="menu" aria-label="فتح القائمة">☰</button>
+    <nav class="nav">
+      <a class="active" href="index.html">الرئيسية</a>
+      <a href="about.html">عن ORGA</a>
+      <a href="services.html">خدماتنا</a>
+      <a href="#pricing">الأسعار</a>
+      <a href="#blog">المدونة</a>
+      <a href="contact.html">تواصل معنا</a>
+    </nav>
+    <button class="login" data-login>تسجيل الدخول</button>
+  </div>
+</header>
+
+<section class="slider" id="mainSlider">
+
+  <!-- 1. حلول الأعمال ORGA -->
+  <div class="slide slide-business active">
+    <div class="business-layout">
+      <div class="content">
+        <span class="badge">مرحباً بكم في عالم الأعمال الذكية</span>
+        <h1>لحلول الأعمال ORGA</h1>
+        <p>نطلق لنظام المحاسبة والمستودعات أون لاين رسمياً في 2026. نركز على ابتكار برامج مميزة ومتكاملة تناسب أنشطتكم التجارية الفريدة.</p>
+
+        <div class="buttons">
+          <a href="services.html" class="main-btn">ابدأ تجربتك المجانية ←</a>
+          <a href="about.html" class="second-btn">شاهد العرض التوضيحي ◀</a>
+        </div>
+      </div>
+
+      <div class="business-visual">
+        <img src="digital-solutions.png" alt="لوحة حلول الأعمال ORGA" loading="eager" decoding="async">
+      </div>
+    </div>
+
+    <div class="business-bottom-bar">
+      <div class="bar-item">
+        <span class="bar-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6l7-3z"/>
+            <circle cx="12" cy="11" r="2"/>
+          </svg>
+        </span>
+        <span class="bar-text">آمن وموثوق</span>
+      </div>
+      <div class="bar-item">
+        <span class="bar-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
+          </svg>
+        </span>
+        <span class="bar-text">دعم فني متواصل</span>
+      </div>
+      <div class="bar-item">
+        <span class="bar-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M17.5 19H7a4.5 4.5 0 0 1-.8-8.9A6 6 0 0 1 18 9.2a3.8 3.8 0 0 1-.5 9.8z"/>
+          </svg>
+        </span>
+        <span class="bar-text">على السحابة</span>
+      </div>
+      <div class="bar-item">
+        <span class="bar-num">24/7</span>
+        <span class="bar-label">دعم فني</span>
+      </div>
+      <div class="bar-item">
+        <span class="bar-num">99.9%</span>
+        <span class="bar-label">معدل التشغيل</span>
+      </div>
+      <div class="bar-item">
+        <span class="bar-num">18.0+</span>
+        <span class="bar-label">عميل سعيد</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. نظام ORGA للعيادات والمستشفيات (بدون صورة) -->
+  <div class="slide slide-medical">
+    <div class="content">
+      <span class="badge">نظام ORGA للعيادات</span>
+      <h1>نظام orga للعيادات والمستشفيات والمراكز الطبية</h1>
+      <p>من العيادة التخصصية إلى المستشفى الكامل: المرضى والمواعيد والملف، المختبر والصيدلية، التنويم والطوارئ والعمليات - في منظومة واحدة.</p>
+
+      <div class="features-mini">
+        <div class="feat-item"><span class="feat-icon">🗓️</span><span>إدارة المواعيد</span></div>
+        <div class="feat-item"><span class="feat-icon">🛡️</span><span>دعم التأمين الطبي</span></div>
+        <div class="feat-item"><span class="feat-icon">📊</span><span>تقارير تفصيلية</span></div>
+      </div>
+
+      <div class="buttons">
+        <a href="services.html" class="main-btn">ابدأ الآن ←</a>
+        <a href="about.html" class="second-btn">معرفة المزيد ◀</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. نظام متكامل لشركات المقاولات -->
+  <div class="slide" style="background-image:url('construction.jpg')">
+    <div class="content">
+      <span class="badge">منصة متخصصة لإدارة المشاريع والمقاولات</span>
+      <h1>نظام متكامل لشركات المقاولات</h1>
+      <p>من العقد إلى التسليم: مشاريع، عقود، مناقصات، مستخلصات، تكاليف، جودة، سلامة، ومشتريات - مع لوحة تنفيذية، تقارير PDF، وصلاحيات متدرجة.</p>
+
+      <div class="features-mini">
+        <div class="feat-item"><span class="feat-icon">🏗️</span><span>خبرة هندسية متقدمة</span></div>
+        <div class="feat-item"><span class="feat-icon">⚙️</span><span>جودة في التنفيذ</span></div>
+        <div class="feat-item"><span class="feat-icon">🤝</span><span>شراكة طويلة الأمد</span></div>
+      </div>
+
+      <div class="buttons">
+        <a href="services.html" class="main-btn">ابدأ الآن ←</a>
+        <a href="about.html" class="second-btn">معرفة المزيد ◀</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. نظام إدارة الحجوزات والاشتراكات -->
+  <div class="slide" style="background-image:url('accountant-orga.png.jpeg')">
+    <div class="content">
+      <span class="badge">منصة متكاملة للحجوزات والاشتراكات - يستخدمها +5,000 نشاط</span>
+      <h1>نظام لإدارة الحجوزات والاشتراكات</h1>
+      <p>صفحة حجز خاصة بنشاطك، مدفوعات أونلاين، تذكيرات واتساب تلقائية، اشتراكات متجددة، تقارير لحظية، من لوحة واحدة.</p>
+
+      <div class="features-mini">
+        <div class="feat-item"><span class="feat-icon">📈</span><span>تقارير دقيقة</span></div>
+        <div class="feat-item"><span class="feat-icon">💼</span><span>إدارة مالية ذكية</span></div>
+        <div class="feat-item"><span class="feat-icon">🔒</span><span>أمان عالي</span></div>
+      </div>
+
+      <div class="buttons">
+        <a href="services.html" class="main-btn">ابدأ الآن ←</a>
+        <a href="about.html" class="second-btn">معرفة المزيد ◀</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- نقاط التنقل -->
+  <div class="dots">
+    <button class="active" onclick="show(0)"></button>
+    <button onclick="show(1)"></button>
+    <button onclick="show(2)"></button>
+    <button onclick="show(3)"></button>
+  </div>
+
+</section>
+
+<div class="modal" id="loginModal">
+  <div class="modal-box">
+    <button class="close" data-close>×</button>
+    <h2>تسجيل الدخول</h2>
+    <p>واجهة الدخول جاهزة للربط بنظام حسابات الموقع.</p>
+    <div class="field">
+      <label>البريد الإلكتروني</label>
+      <input type="email" placeholder="name@example.com">
+    </div>
+    <div class="field">
+      <label>كلمة المرور</label>
+      <input type="password" placeholder="••••••••">
+    </div>
+    <button class="primary" onclick="alert('يلزم ربط الموقع بخدمة حسابات لتفعيل تسجيل الدخول.')">دخول</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+let current = 0;
+let slideInterval;
+
+function show(n) {
+  let slides = document.querySelectorAll(".slide");
+  let dots = document.querySelectorAll(".dots button");
+
+  current = n;
+
+  slides.forEach(s => s.classList.remove("active"));
+  dots.forEach(d => d.classList.remove("active"));
+
+  slides[current].classList.add("active");
+  dots[current].classList.add("active");
+}
+
+function startAutoSlide() {
+  slideInterval = setInterval(() => {
+    show((current + 1) % 4);
+  }, 3000);
+}
+
+function resetInterval() {
+  clearInterval(slideInterval);
+  startAutoSlide();
+}
+
+document.querySelectorAll(".dots button").forEach((btn, index) => {
+  btn.addEventListener("click", () => {
+    show(index);
+    resetInterval();
+  });
+});
+
+startAutoSlide();
+</script>
+
+</body>
+</html>  
